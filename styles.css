@@ -1,0 +1,36 @@
+:root { color-scheme: light dark; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --panel:#ffffff; --brand:#0f172a; --accent:#047857; --accent-soft:#f0fdf4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.65; color:var(--ink); background:var(--bg); }
+a { color:var(--accent); }
+header { background:var(--brand); color:#f8fafc; padding:1.5rem 1.25rem 2.25rem; }
+header .wrap, main, footer { max-width: 900px; margin:0 auto; }
+header .badge { display:inline-block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; background:#1e293b; padding:.22rem .6rem; border-radius:999px; margin-bottom:.9rem; }
+header h1 { margin:.2rem 0 0; font-size:1.75rem; line-height:1.25; }
+header p { margin:.55rem 0 0; opacity:.82; max-width: 65ch; }
+nav { display:flex; flex-wrap:wrap; gap:.35rem .9rem; align-items:center; margin-top:1.25rem; font-size:.92rem; }
+nav .home { font-weight:700; color:#f8fafc; margin-right:.5rem; }
+nav a { color:#d1fae5; text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+main { background:var(--panel); padding:2rem 1.5rem; margin:1.5rem 1rem; border:1px solid var(--line); border-radius:14px; }
+h2 { margin-top:2rem; font-size:1.3rem; }
+h3 { margin-top:1.5rem; }
+code { background:#f1f5f9; padding:.1rem .3rem; border-radius:4px; }
+blockquote { border-left:4px solid #10b981; margin:1rem 0; padding:.5rem 1rem; background:var(--accent-soft); }
+ul, ol { padding-left:1.35rem; }
+.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin:1.25rem 0; }
+.card { display:block; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:var(--panel); }
+.card strong { display:block; margin-bottom:.25rem; }
+.card span { color:var(--muted); font-size:.92rem; }
+.card:hover { border-color:var(--accent); }
+.note { padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--accent-soft); }
+footer { padding:1.5rem; color:var(--muted); font-size:.9rem; text-align:center; }
+footer a { color:inherit; }
+@media (prefers-color-scheme: dark) {
+  body { background:#020617; color:#e2e8f0; }
+  main { background:#0f172a; border-color:#1e293b; }
+  code { background:#1e293b; }
+  blockquote, .note { background:#052e16; border-color:#14532d; }
+  .card { background:#0f172a; border-color:#1e293b; }
+  .card span, footer { color:#94a3b8; }
+  a { color:#34d399; }
+}
