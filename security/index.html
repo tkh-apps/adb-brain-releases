@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Security posture and reporting for ADB Brain.">
+  <title>ADB Brain Security Overview</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">ADB Brain</div>
+      <h1>ADB Brain Security Overview</h1>
+      <p>Security posture and reporting for ADB Brain.</p>
+      <nav>
+        <a class="home" href="../">ADB Brain</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../releases/">Releases</a>
+        <a href="../press/">Press</a>
+        <a href="../legal/">Legal</a>
+        <a href="https://github.com/tkh-apps/adb-brain-releases/releases">GitHub Releases</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for the current version.</div>
+<h2>Security overview</h2>
+<p>ADB Brain is a client for a backend that you or your organization operate. The security of the backend, its data, and its AI providers is controlled by that operator.</p>
+<h2>App-level practices</h2>
+<ul>
+  <li>Use HTTPS/WSS backends where possible; the app supports backend trust fingerprints.</li>
+  <li>Store only limited data locally: active user ID, preferences, composer drafts, backend/trust records, demo flag, and diagnostic logs.</li>
+  <li>Do not include third-party analytics or advertising SDKs.</li>
+  <li>Keep the app and WebView2 runtime updated.</li>
+</ul>
+<h2>No certification claims</h2>
+<p>We do not claim SOC 2, ISO 27001, HIPAA, PCI DSS, or similar certification. The app is not represented as “100% secure.”</p>
+<h2>Reporting</h2>
+<p>Report suspected vulnerabilities to <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>. See the <a href="../security/disclosure/">vulnerability disclosure policy</a>.</p>
+  </main>
+  <footer>
+    ADB Brain · Autonomous Development Brain · <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>
+  </footer>
+</body>
+</html>
