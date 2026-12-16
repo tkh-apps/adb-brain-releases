@@ -26,9 +26,32 @@
   <main>
 <div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for the current version.</div>
 <h2>Open-source components</h2>
-<p>ADB Brain includes open-source components such as Angular, PrimeNG/PrimeIcons, Tauri, RxJS, Tailwind CSS, TipTap, chart.js, i18next, marked, DOMPurify, the Lato font, and Rust crates, each under its respective license.</p>
-<p>Full third-party notices and SBOM/license information are published with release artifacts. If you need a copy for a specific version, contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>.</p>
-<p>This page is a draft; the release notices are authoritative for the shipped artifact.</p>
+<p>ADB Brain is built from open-source components, each under its own licence. The list
+below reflects the current build and is illustrative, not exhaustive:</p>
+<ul>
+  <li><strong>Application framework and UI:</strong> Angular, RxJS, Zone.js, PrimeNG,
+  PrimeIcons, PrimeUI themes, Tailwind CSS, Floating UI, chart.js, TipTap (editor)
+  and its extensions, ngx-tiptap, tiptap-markdown, i18next (with browser language
+  detection and HTTP backend), UUID.</li>
+  <li><strong>Content and safety:</strong> marked (Markdown rendering), DOMPurify (HTML
+  sanitisation).</li>
+  <li><strong>Desktop shell and native:</strong> Tauri (Rust), tauri-plugin-log, and the
+  Rust crates it uses (including serde, serde_json, log, and mdns-sd for local-network
+  discovery).</li>
+  <li><strong>Live connection:</strong> STOMP-over-WebSocket client (@stomp/rx-stomp).</li>
+  <li><strong>Font:</strong> Lato, loaded from the fonts.cdnfonts.com CDN at runtime (SIL
+  Open Font License), not bundled into the package.</li>
+  <li><strong>This website:</strong> marked (Markdown rendering for the privacy policy).</li>
+</ul>
+<p>Each component remains under the terms of its own licence; where an open-source
+licence grants rights, those licences — not this page — govern them.</p>
+<h2>Full notices for a specific version</h2>
+<p>Complete third-party notices and SBOM/licence information for a specific shipped
+version are available on request via <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>, and will
+accompany release artifacts when release assets are published (see
+<a href="../releases/">releases</a>). Where a release includes licence notices for its
+artifact, those notices are authoritative for that version.</p>
+<p>This page is a draft pending legal review.</p>
   </main>
   <footer>
     ADB Brain · Autonomous Development Brain · <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>

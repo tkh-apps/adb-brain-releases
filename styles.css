@@ -17,6 +17,10 @@ h3 { margin-top:1.5rem; }
 code { background:#f1f5f9; padding:.1rem .3rem; border-radius:4px; }
 blockquote { border-left:4px solid #10b981; margin:1rem 0; padding:.5rem 1rem; background:var(--accent-soft); }
 ul, ol { padding-left:1.35rem; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.93rem; }
+th, td { border:1px solid var(--line); padding:.5rem .65rem; text-align:left; vertical-align:top; }
+th { background:#f1f5f9; }
+code { word-break:break-word; }
 .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin:1.25rem 0; }
 .card { display:block; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:var(--panel); }
 .card strong { display:block; margin-bottom:.25rem; }
@@ -33,6 +37,7 @@ footer a { color:inherit; }
   body { background:#020617; color:#e2e8f0; }
   main { background:#0f172a; border-color:#1e293b; }
   code { background:#1e293b; }
+  th { background:#1e293b; }
   blockquote, .note { background:#052e16; border-color:#14532d; }
   .card { background:#0f172a; border-color:#1e293b; }
   .card span, footer { color:#94a3b8; }

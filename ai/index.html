@@ -25,12 +25,45 @@
   </header>
   <main>
 <div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for the current version.</div>
-<h2>AI features</h2>
-<p>ADB Brain provides chat, retrieval, summarization, and agent-task features. Prompts, documents, and related content are sent to the backend you configure. That backend may use cloud or local AI providers; the backend operator controls those providers and their data practices.</p>
+<h2>Roles</h2>
+<p>Three roles matter for AI features:</p>
+<ul>
+  <li><strong>Autonomous Development Brain (the Publisher)</strong> — publishes the ADB Brain client. It
+  does not operate a backend and does not run AI models.</li>
+  <li><strong>The backend operator</strong> — you or your organization, whoever runs the
+  backend the app connects to. The operator chooses whether AI features are enabled and
+  which AI providers (cloud or local) are used.</li>
+  <li><strong>The AI provider</strong> — the upstream model service, if the operator's
+  backend uses one. Its terms govern its own data practices.</li>
+</ul>
+<h2>What the app does with AI</h2>
+<p>The app is a chat client: your prompts and conversation content are sent to the
+backend you configure, and the app renders whatever the backend returns — messages,
+summaries, and retrieval (RAG) status. Whether a large language model is involved, and
+which one, is decided by the backend operator.</p>
+<p>The backend you connect to may additionally offer features such as document retrieval,
+summarisation, or agent/task processing. Those run on the backend, under the operator's
+control. The current app interface does not expose agent-task controls; features like
+document ingestion are used through the operator's own interface or API.</p>
+<p><strong>Placeholders in the current build:</strong> some composer controls — model
+pickers, reasoning-mode buttons, and attachment chips — are interface previews. They are
+local-only and send nothing: selecting a model name does not contact that provider, and
+selected files are not uploaded.</p>
 <h2>Accuracy and human review</h2>
-<p>AI outputs may be inaccurate, incomplete, biased, or unsuitable. Review outputs before relying on them. The app does not provide legal, medical, financial, or other professional advice.</p>
-<h2>Training and retention</h2>
-<p>We do not promise that a third-party AI provider will not train on data unless that provider contractually guarantees it. Check the backend operator's and provider's terms. Demo mode uses bundled sample data and no backend.</p>
+<p>AI outputs may be inaccurate, incomplete, biased, or unsuitable for your purpose, and
+may appear confident when wrong. Review outputs before relying on them. The app does not
+provide legal, medical, financial, or other professional advice. You remain responsible
+for what you do with the output.</p>
+<h2>Training, retention, and providers</h2>
+<p>We do not promise that a third-party AI provider will not train on data unless that
+provider contractually guarantees it — and we cannot bind providers we do not control.
+Whether prompts are retained, logged, or used for training depends on the backend
+operator's configuration and the provider's terms. Review both. Demo mode uses bundled
+sample data and makes no backend or AI-provider calls at all.</p>
+<h2>Availability</h2>
+<p>AI features depend on the backend you connect to and its providers; they may change,
+be unavailable, or be switched off by the operator at any time. The app remains usable
+for local features (demo mode, drafts, preferences) regardless.</p>
   </main>
   <footer>
     ADB Brain · Autonomous Development Brain · <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>

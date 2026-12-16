@@ -26,14 +26,37 @@
   <main>
 <div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for the current version.</div>
 <h2>Roles</h2>
-<p>Autonomous Development Brain publishes the client and does not operate a central backend. The backend you connect to, and any AI providers it uses, are controlled by you or the backend operator — not by Autonomous Development Brain as subprocessors.</p>
-<h2>App-level third parties</h2>
+<p>Autonomous Development Brain publishes the client and does not operate a central backend. The backend
+you connect to, and any AI providers, databases, or hosting it uses, are controlled by
+you or the backend operator — <strong>not</strong> by Autonomous Development Brain as its subprocessors.
+Those are the operator's subprocessors; ask the operator for their list.</p>
+<h2>Third parties involved at the app/publisher level</h2>
 <ul>
-  <li><strong>Microsoft Store / WebView2</strong> — distribution and the Windows web runtime, under Microsoft's terms and privacy statement.</li>
-  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font from this CDN; the request may disclose your IP address and user agent.</li>
-  <li><strong>primefaces.org</strong> — the app may preconnect to this host for related assets.</li>
+  <li><strong>Microsoft (Windows channel)</strong> — the Microsoft Store distributes and
+  re-signs the Windows package, and the WebView2 runtime provides the rendering runtime,
+  under Microsoft's terms and
+  <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. If the
+  app is later distributed through Apple App Store, Google Play, or Huawei AppGallery,
+  those stores act in the same distribution role under their own policies.</li>
+  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font stylesheet from
+  this CDN. The request can disclose your IP address and browser/WebView user agent.</li>
+  <li><strong>primefaces.org</strong> — the app preconnects to this host, and some
+  built-in demonstration screens load images from it. One demonstration screen contains
+  an example upload control targeting a third-party demo endpoint; whether it can send
+  anything depends on the platform's security policy (restricted on the Windows desktop
+  build). These requests can disclose your IP address and user agent.</li>
+  <li><strong>GitHub</strong> — this trust/release website is hosted on GitHub Pages, and
+  any packages we publish ourselves are distributed as GitHub Release assets. The static
+  site carries no trackers or forms.</li>
 </ul>
-<p>Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for updates. This page is a draft pending legal review.</p>
+<p>The app contains no third-party analytics or advertising SDKs, and we do not sell
+personal information.</p>
+<h2>Changes to this list</h2>
+<p>This list reflects the current app build and will be updated if the app's external
+requests change. Material changes are recorded in the
+<a href="../changelog/">policy changelog</a>.</p>
+<p>Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> with questions. This page is a
+draft pending legal review.</p>
   </main>
   <footer>
     ADB Brain · Autonomous Development Brain · <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>

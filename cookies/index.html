@@ -25,12 +25,49 @@
   </header>
   <main>
 <div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a> for the current version.</div>
-<h2>Local storage</h2>
-<p>The desktop app uses local storage for the active user ID, theme/language preferences, composer drafts, backend connection and trust records, and the demo-mode flag. Composer drafts may contain personal or confidential content.</p>
-<h2>Cookies and analytics</h2>
-<p>The app does not include third-party analytics or advertising SDKs. The web/PWA build may use a service worker for offline assets. A backend you configure may set cookies or tokens under that operator's policy.</p>
+<h2>What the app stores on your device</h2>
+<p>The app uses your device's web storage (local storage, and session storage for the
+demo flag). It does not set first-party advertising or analytics cookies. Exact keys as
+of this build:</p>
+<table>
+  <thead><tr><th>Key</th><th>Storage</th><th>Purpose</th><th>Until</th></tr></thead>
+  <tbody>
+    <tr><td><code>adb-brain:preferences</code></td><td>Local</td><td>Theme, language, and
+    layout preferences</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>activeUserId</code></td><td>Local</td><td>The active user selected on
+    this device</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:composer-draft:…</code></td><td>Local</td><td>Unsent message
+    drafts per conversation. <strong>Drafts may contain personal or confidential
+    content.</strong></td><td>Message sent, draft cleared, or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:backend-connections</code></td><td>Local</td><td>Saved backend
+    endpoints you chose</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:fingerprint-trust</code></td><td>Local</td><td>Pinned backend
+    certificate fingerprints (trust on first use)</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:runtime-api-base-url</code></td><td>Local</td><td>Manually
+    entered backend URL override</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain-demo-mode</code></td><td><strong>Session</strong></td><td>Flag
+    that the Try demo session is active</td><td>Browser/app session ends</td></tr>
+  </tbody>
+</table>
+<p>Key names may change between versions; the categories above are what matters. See the
+<a href="../privacy/">privacy policy</a> for what this data is used for.</p>
+<h2>Cookies, tokens, and the backend</h2>
+<p>The app itself does not set authentication cookies. The backend you configure may set
+cookies or tokens under that operator's policy — those are the operator's, not ours. The
+app identifies you to the backend with your active user ID on requests and on its live
+connection.</p>
+<h2>Web/PWA build</h2>
+<p>The web/PWA build may register a service worker to cache app assets for offline use.
+That cache holds application files, not your conversations. Packaged desktop and mobile
+builds do not use a service worker.</p>
 <h2>Clearing data</h2>
-<p>Clear the app's data or uninstall it to remove local storage. Contact the backend operator for data stored on the backend.</p>
+<ul>
+  <li><strong>Desktop/mobile app:</strong> clear the app's data in your system settings,
+  or uninstall the app, to remove everything in the table.</li>
+  <li><strong>Web:</strong> use your browser's site-data controls for this site's origin.</li>
+  <li><strong>Backend data:</strong> contact the backend operator — we cannot delete data
+  we never receive.</li>
+</ul>
   </main>
   <footer>
     ADB Brain · Autonomous Development Brain · <a href="mailto:tkhadb@gmail.com">tkhadb@gmail.com</a>

@@ -13,20 +13,21 @@ const publisher = "Autonomous Development Brain";
 
 const sourcePath = path.join(root, "content", "privacy.md");
 let policyMarkdown = fs.readFileSync(sourcePath, "utf8");
+// Tolerate both LF and CRLF line endings from the editor/checkout.
 policyMarkdown = policyMarkdown.replace(
-  /^> \*\*Published URL[\s\S]*?\n\n/m,
+  /^> \*\*Published URL[\s\S]*?\r?\n\r?\n/m,
   "",
 );
 policyMarkdown = policyMarkdown.replace(
-  /^> \*\*Publishing note[\s\S]*?\n\n/m,
+  /^> \*\*Publishing note[\s\S]*?\r?\n\r?\n/m,
   "",
 );
 policyMarkdown = policyMarkdown.replace(
-  /^# ADB Brain Privacy Policy\n\n/,
+  /^# ADB Brain Privacy Policy\r?\n\r?\n/,
   "",
 );
 policyMarkdown = policyMarkdown.replace(
-  /^\*\*Effective date:\*\*.*\n\n/,
+  /^\*\*Effective date:\*\*.*\r?\n\*\*Version:\*\*.*\r?\n\r?\n/,
   "",
 );
 
@@ -51,6 +52,10 @@ h3 { margin-top:1.5rem; }
 code { background:#f1f5f9; padding:.1rem .3rem; border-radius:4px; }
 blockquote { border-left:4px solid #10b981; margin:1rem 0; padding:.5rem 1rem; background:var(--accent-soft); }
 ul, ol { padding-left:1.35rem; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.93rem; }
+th, td { border:1px solid var(--line); padding:.5rem .65rem; text-align:left; vertical-align:top; }
+th { background:#f1f5f9; }
+code { word-break:break-word; }
 .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin:1.25rem 0; }
 .card { display:block; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:var(--panel); }
 .card strong { display:block; margin-bottom:.25rem; }
@@ -67,6 +72,7 @@ footer a { color:inherit; }
   body { background:#020617; color:#e2e8f0; }
   main { background:#0f172a; border-color:#1e293b; }
   code { background:#1e293b; }
+  th { background:#1e293b; }
   blockquote, .note { background:#052e16; border-color:#14532d; }
   .card { background:#0f172a; border-color:#1e293b; }
   .card span, footer { color:#94a3b8; }
@@ -143,7 +149,7 @@ write(
   <a class="card" href="legal/"><strong>Legal & trust</strong><span>Terms/EULA, security, AI, subprocessors, cookies, licensing, accessibility. <span class="status draft">Drafts</span></span></a>
 </div>
 <div class="note">
-  <strong>Privacy Policy is live.</strong> Terms/EULA, security, vulnerability disclosure, AI/model-use, subprocessors, cookies/local storage, licensing, accessibility, DPA, and enterprise pages are drafts pending legal review. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
+  <strong>Privacy Policy is live (version 1.1, effective 2026-12-16).</strong> Terms/EULA, security, vulnerability disclosure, AI/model-use, subprocessors, cookies/local storage, licensing, accessibility, legal imprint, DPA, and enterprise pages are drafts pending legal review. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
 </div>`,
   }),
 );
@@ -152,7 +158,7 @@ write(
   "privacy/index.html",
   page({
     title: "ADB Brain Privacy Policy",
-    subtitle: "Effective date: 2026-12-09",
+    subtitle: "Effective date: 2026-12-16 · Version 1.1",
     base: "../",
     body: policyHtml,
   }),
@@ -164,11 +170,24 @@ write(
     title: "ADB Brain Releases",
     subtitle: "Published packages, release assets, and signing notes.",
     base: "../",
-    body: `<h2>Published packages</h2>
-<p>ADB Brain packages are published as <a href="https://github.com/tkh-apps/adb-brain-releases/releases">GitHub Release assets</a>. The Windows app is distributed through the Microsoft Store; the Store re-signs the MSIX after certification.</p>
-<p>Store packages are delivered by Microsoft after certification. Direct-download installers are not currently offered as trusted downloads. If direct distribution is added, artifacts, checksums, SBOM/license notices, update manifests, and signing details will be published here.</p>
+    body: `<h2>Where to get ADB Brain</h2>
+<p><strong>Windows:</strong> the app is distributed through the Microsoft Store; the Store
+delivers and re-signs the package after certification. <strong>Other platforms:</strong> versions
+for macOS, iOS/iPadOS, Android, HarmonyOS, and web/PWA may be offered later through their
+respective stores or channels; each channel's listing will link back to this trust center.</p>
+<p>Packages we publish ourselves appear as
+<a href="https://github.com/tkh-apps/adb-brain-releases/releases">GitHub Release assets</a>.
+Direct-download installers are not currently offered as trusted downloads. If direct
+distribution is added, artifacts, checksums, SBOM/license notices, update manifests, and
+signing details will be published here.</p>
 <h2>Release integrity</h2>
-<p>Release notes and checksums are published with each release. Do not install an artifact from an untrusted mirror.</p>`,
+<p>Where a release is published, its release notes and checksums accompany it. Do not
+install an artifact from an untrusted mirror. For any specific version, checksums and
+licence notices are available on request via <a href="mailto:${contact}">${contact}</a>.</p>
+<h2>Supported channels</h2>
+<p>The Microsoft Store is the primary channel today. Store packages are updated when a new
+version passes Store certification; any direct-download channel, if introduced, will state
+its update and signing policy on this page at that time.</p>`,
   }),
 );
 
@@ -202,11 +221,40 @@ write(
   <li><a href="../cookies/">Cookies and local storage</a> <span class="status draft">Draft</span></li>
   <li><a href="../licenses/">Open-source licenses and notices</a> <span class="status draft">Draft</span></li>
   <li><a href="../accessibility/">Accessibility statement</a> <span class="status draft">Draft</span></li>
+  <li><a href="../legal/imprint/">Legal imprint / publisher identity</a> <span class="status draft">Draft</span></li>
   <li><a href="../dpa/">Data Processing Addendum</a> <span class="status draft">On request</span></li>
   <li><a href="../enterprise/">Enterprise/security pack</a> <span class="status draft">On request</span></li>
   <li><a href="../support/">Support and contact</a> <span class="status live">Live</span></li>
   <li><a href="../changelog/">Policy changelog</a> <span class="status live">Live</span></li>
 </ul>`,
+  }),
+);
+
+write(
+  "legal/imprint/index.html",
+  page({
+    title: "ADB Brain Legal Imprint",
+    subtitle: "Publisher identity and contact details.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Publisher</h2>
+<p><strong>${publisher}</strong> ("the Publisher") publishes the ADB Brain application and
+this trust center. The Publisher is an individual publishing publicly under this trade
+name.</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:${contact}">${contact}</a> — for support, privacy, legal, and
+security enquiries. See also <a href="../../support/">support &amp; contact</a>.</p>
+<h2>Legal identity details</h2>
+<p>The Publisher's legal name, postal/registered address, and any registration or tax
+details are provided where required by law (for example, in response to a lawful request
+or where a distribution channel requires them). Those details are deliberately not
+published on this draft page and will be completed here before this page is finalised —
+this is a recorded open item, not an oversight.</p>
+<h2>Scope of this page</h2>
+<p>This imprint applies to the app and the documents on this site on every platform where
+the app is distributed. Platform stores (Microsoft, Apple, Google, Huawei) are separate
+entities with their own legal notices. This page is a draft pending completion and legal
+review; it is not yet a formal legal notice.</p>`,
   }),
 );
 
@@ -218,21 +266,101 @@ write(
     base: "../",
     draft: true,
     body: `<h2>1. Draft status</h2>
-<p>These terms are a draft and are not yet in effect. They are being reviewed before publication. The current privacy policy is the only live legal document.</p>
-<h2>2. The app</h2>
-<p>ADB Brain is a desktop client for a backend that you or your organization operate. ${publisher} publishes the client; it does not operate a central backend or control the backend you select. The built-in Try demo uses bundled sample data.</p>
-<h2>3. Acceptable use</h2>
-<p>Do not use the app to break the law, infringe rights, distribute malware, attack systems, or access data without authorization. You are responsible for the backend you connect to and the content you process.</p>
-<h2>4. AI outputs</h2>
-<p>AI and agent outputs may be inaccurate, incomplete, or unsuitable. You must review outputs before relying on them. The app does not provide legal, medical, financial, or other professional advice.</p>
-<h2>5. No warranty</h2>
-<p>The app is provided “as is” and “as available,” without warranties to the extent permitted by law. Mandatory consumer rights are not excluded.</p>
-<h2>6. Limitation of liability</h2>
-<p>To the extent permitted by law, ${publisher} is not liable for indirect, incidental, special, or consequential loss, or for loss of data, profits, or business, arising from use of the app. Nothing in these terms limits liability that cannot be limited by law.</p>
-<h2>7. Governing law</h2>
-<p>These terms are intended to be governed by the laws of Malaysia, subject to mandatory consumer protections in your jurisdiction. Final wording is pending legal review.</p>
-<h2>8. Changes and contact</h2>
-<p>We may update these terms; the effective date will be shown when they take effect. Contact <a href="mailto:${contact}">${contact}</a>.</p>`,
+<p>These terms are a draft and are not yet in effect. They are being reviewed before
+publication. The current privacy policy is the only live legal document. Where the app is
+distributed through a store, that store's standard licence terms may apply instead of, or
+in addition to, these terms; how acceptance works for each channel is still being
+decided and will be stated here when these terms take effect.</p>
+<h2>2. Who these terms are between</h2>
+<p>These terms are between you and <strong>${publisher}</strong> ("we", "us"), the publisher of
+the ADB Brain client app. ADB Brain is a client for a backend that you or your
+organization operate. We do not operate a central ADB Brain backend and we do not control
+the backend you choose; the backend operator's own terms and privacy policy govern that
+service. "You" means the individual or organization using the app.</p>
+<h2>3. The app and the platforms it runs on</h2>
+<p>ADB Brain is distributed for Windows through the Microsoft Store, and may in future be
+made available for macOS, iOS/iPadOS, Android, HarmonyOS, and the web/PWA. These terms
+apply to the app on every platform where it is available. Platform vendors (Microsoft,
+Apple, Google, Huawei, and others) are not parties to these terms, but their store terms
+and policies apply to distribution through their channels.</p>
+<h2>4. Licence grant</h2>
+<p>Subject to these terms, we grant you a personal, worldwide, non-exclusive,
+non-transferable licence to install and use the app for its intended purpose — as a
+client for a backend you or your organization are authorised to use. The app is licensed,
+not sold. No ownership of the app, its design, its name, or its branding is transferred
+to you.</p>
+<h2>5. Restrictions</h2>
+<p>You may not copy, modify, distribute, sell, or sublicense the app; remove or alter
+proprietary notices; or use the app to circumvent licence or access controls. You may not
+reverse-engineer, decompile, or disassemble the app except to the extent such a
+restriction is not permitted by the law that applies to you (for example, mandatory
+interoperability exceptions).</p>
+<h2>6. Acceptable use</h2>
+<p>Do not use the app to break the law, infringe the rights of others, distribute malware,
+attack or probe systems, access data without authorization, or send content you have no
+right to send. You are responsible for the backend you connect to, for having the right
+to use it, and for the content you process through it.</p>
+<h2>7. Your content and your backend</h2>
+<p>Your conversations, prompts, drafts, and any content you process remain yours (or your
+organization's). We do not receive them unless you connect to a backend we operate or
+contact us directly. You are responsible for backing up data stored on your backend; the
+backend operator controls retention, export, and deletion of that data.</p>
+<h2>8. Third-party and open-source components</h2>
+<p>The app includes third-party and open-source components, each under its own licence.
+See the <a href="../licenses/">open-source notices</a>. Those component licences govern
+those components; these terms govern the app as a whole.</p>
+<h2>9. AI features and outputs</h2>
+<p>The app can display AI-generated responses produced by the backend you connect to. AI
+output may be inaccurate, incomplete, biased, or unsuitable; you must review it before
+relying on it. The app does not provide legal, medical, financial, or other professional
+advice. See the <a href="../ai/">AI and model-use disclosure</a> for how roles and data
+flow between you, the backend operator, and AI providers.</p>
+<h2>10. Updates and distribution channels</h2>
+<p>The app receives updates, including security fixes. Updates for Store-distributed
+copies are delivered through the Store; any direct-download channel, if introduced, will
+describe its update and signing policy on the <a href="../releases/">releases page</a>.
+Using the app means you accept the version you are running; an updated version may
+replace the one you installed.</p>
+<h2>11. No warranty</h2>
+<p>The app is provided "as is" and "as available", without warranties of any kind, to the
+extent permitted by law — including any implied warranties of merchantability, fitness for
+a particular purpose, and non-infringement. We do not warrant that the app will be
+uninterrupted, error-free, or secure, or that it will meet your requirements. Nothing in
+these terms excludes warranties that cannot be excluded by law.</p>
+<h2>12. Limitation of liability</h2>
+<p>To the extent permitted by law, ${publisher} is not liable for indirect, incidental,
+special, exemplary, or consequential loss, or for loss of data, profits, goodwill, or
+business, arising from use of the app. Our total liability for any claim relating to the
+app will not exceed the amount you paid for the app (the app is currently free, so zero)
+or the minimum amount required by law, whichever is greater. Nothing in these terms
+limits liability that cannot be limited by law, including liability for fraud, wilful
+misconduct, or death or personal injury caused by negligence.</p>
+<h2>13. Responsibility for claims</h2>
+<p><em>(Counsel review requested on this section.)</em> To the extent permitted by law, you
+agree to be responsible for claims, losses, and expenses arising from your unlawful use
+of the app, your breach of these terms, or your infringement of another party's rights
+through content you process. This does not apply to the extent a responsibility cannot be
+assumed under the law that applies to you.</p>
+<h2>14. Termination</h2>
+<p>You may stop using the app at any time by uninstalling it. We may withdraw the app from
+distribution (for example, stop offering it in a store). If you are in material breach of
+these terms, your licence ends automatically. Sections that by their nature should
+survive (including 8, 11, 12, 13, and 15) survive termination.</p>
+<h2>15. Governing law and disputes</h2>
+<p>These terms are intended to be governed by the laws of Malaysia, subject to mandatory
+consumer protections in the jurisdiction where you live. The courts of that jurisdiction
+may have non-waivable rights over disputes. Final wording on governing law, venue, and
+dispute resolution is pending legal review.</p>
+<h2>16. Changes to these terms</h2>
+<p>We may update these terms when the app or its distribution changes. When they take
+effect, the effective date will be shown here and the change will be recorded in the
+<a href="../changelog/">policy changelog</a>. Material changes will be signposted on this
+page. Continued use of the app after the effective date means you accept the updated
+terms; if you do not agree, stop using the app.</p>
+<h2>17. Contact</h2>
+<p>Questions about these terms: <strong>${publisher}</strong>,
+<a href="mailto:${contact}">${contact}</a>. Legal identity details are provided where
+required by law — see the <a href="../legal/imprint/">legal imprint</a>.</p>`,
   }),
 );
 
@@ -243,19 +371,45 @@ write(
     subtitle: "Security posture and reporting for ADB Brain.",
     base: "../",
     draft: true,
-    body: `<h2>Security overview</h2>
-<p>ADB Brain is a client for a backend that you or your organization operate. The security of the backend, its data, and its AI providers is controlled by that operator.</p>
+    body: `<h2>Roles</h2>
+<p>ADB Brain is a client for a backend that you or your organization operate. The security
+of the backend, its data, its users, and its AI providers is controlled by that operator.
+${publisher} publishes the client app and this trust center; it does not operate a central
+ADB Brain service.</p>
 <h2>App-level practices</h2>
 <ul>
-  <li>Use HTTPS/WSS backends where possible; the app supports backend trust fingerprints.</li>
-  <li>Store only limited data locally: active user ID, preferences, composer drafts, backend/trust records, demo flag, and diagnostic logs.</li>
-  <li>Do not include third-party analytics or advertising SDKs.</li>
-  <li>Keep the app and WebView2 runtime updated.</li>
+  <li><strong>Transport:</strong> use HTTPS/WSS backends where possible. On first contact
+  with a backend the app shows its certificate fingerprint; after you confirm it, the
+  fingerprint is pinned (trust on first use) and a later change triggers a warning instead
+  of a silent reconnect.</li>
+  <li><strong>Local data minimisation:</strong> the app stores only limited data on your
+  device — active user ID, preferences, composer drafts, saved backend connections and
+  pinned fingerprints, the demo flag, and local diagnostic logs. See the
+  <a href="../cookies/">cookies and local storage notice</a> for the exact list.</li>
+  <li><strong>No analytics:</strong> the app contains no third-party analytics or
+  advertising SDKs. The only third-party network requests the client makes by itself are
+  the font/image assets described in the privacy policy.</li>
+  <li><strong>Content security policy:</strong> the packaged app runs with a restrictive
+  content security policy that limits scripts, connections, and frames to approved origins.</li>
+  <li><strong>Demo mode:</strong> the built-in Try demo uses bundled sample data and makes
+  no backend connections, so it can be exercised without touching real data.</li>
+  <li><strong>Updates:</strong> keep the app and your platform's web runtime (WebView2 on
+  Windows, the system webview on mobile) up to date to receive security fixes.</li>
 </ul>
+<h2>Out of scope for us</h2>
+<p>We do not control and do not secure the backend you connect to, the infrastructure it
+runs on, or the AI providers it uses. Backend operators should apply their own access
+control, encryption, backup, and monitoring practices.</p>
 <h2>No certification claims</h2>
-<p>We do not claim SOC 2, ISO 27001, HIPAA, PCI DSS, or similar certification. The app is not represented as “100% secure.”</p>
-<h2>Reporting</h2>
-<p>Report suspected vulnerabilities to <a href="mailto:${contact}">${contact}</a>. See the <a href="../security/disclosure/">vulnerability disclosure policy</a>.</p>`,
+<p>We do not claim SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR certification, or any similar
+certification or attestation. The app is not represented as "100% secure." Statements on
+this page describe the app's design, not an audited guarantee.</p>
+<h2>Reporting and incidents</h2>
+<p>Report suspected vulnerabilities to <a href="mailto:${contact}">${contact}</a>; see the
+<a href="../security/disclosure/">vulnerability disclosure policy</a> for scope and what
+to include. If we become aware of a security issue affecting the app itself, we will
+publish an advisory on the <a href="../changelog/">policy changelog</a> where users need
+to act.</p>`,
   }),
 );
 
@@ -267,9 +421,31 @@ write(
     base: "../../",
     draft: true,
     body: `<h2>Reporting a vulnerability</h2>
-<p>Email <a href="mailto:${contact}">${contact}</a> with a description, reproduction steps, affected version, and any supporting material. Do not access other users' data, disrupt services, or test the backend without authorization.</p>
-<h2>Scope and expectations</h2>
-<p>This is a good-faith disclosure process, not a bug bounty. We will acknowledge reports on a best-effort basis and coordinate disclosure. Do not publicly disclose an unresolved issue without coordination. Final safe-harbor wording is pending legal review.</p>`,
+<p>Email <a href="mailto:${contact}">${contact}</a> with a description of the issue,
+reproduction steps, the affected app version and platform, the impact you observed, and
+any supporting material (screenshots, logs). Include a way to reach you so we can follow
+up.</p>
+<h2>Scope</h2>
+<p><strong>In scope:</strong> the ADB Brain client app on any platform (Windows, macOS,
+iOS/iPadOS, Android, HarmonyOS, web/PWA) and this trust/release website.</p>
+<p><strong>Out of scope:</strong> backends operated by you or third parties (their
+operators are responsible for them); third-party services the app relies on (Microsoft
+Store and runtime, font/image CDNs, AI providers) — report those to their own vendors;
+social engineering, physical attacks, denial of service, and reports that require access
+to data that is not yours.</p>
+<h2>What to expect</h2>
+<p>This is a good-faith disclosure process, <strong>not a bug bounty</strong> — no payment
+is offered. We aim to acknowledge reports on a best-effort basis within a few business
+days, triage the issue, and coordinate a fix and disclosure timing with you. Please do
+not publicly disclose an unresolved issue without coordination.</p>
+<h2>Safe harbour</h2>
+<p>We intend to treat good-faith research that follows this policy as authorised and not
+pursue legal action for it. Final safe-harbour wording is pending legal review; until
+this page is finalised, contact us first if you are unsure whether a test is in scope.</p>
+<h2>Supported versions</h2>
+<p>Please report issues against the latest published version of the app where possible.
+Fixes are delivered through the distribution channel you installed from (for example, the
+Microsoft Store).</p>`,
   }),
 );
 
@@ -280,12 +456,45 @@ write(
     subtitle: "How AI features and model providers relate to the app.",
     base: "../",
     draft: true,
-    body: `<h2>AI features</h2>
-<p>ADB Brain provides chat, retrieval, summarization, and agent-task features. Prompts, documents, and related content are sent to the backend you configure. That backend may use cloud or local AI providers; the backend operator controls those providers and their data practices.</p>
+    body: `<h2>Roles</h2>
+<p>Three roles matter for AI features:</p>
+<ul>
+  <li><strong>${publisher} (the Publisher)</strong> — publishes the ADB Brain client. It
+  does not operate a backend and does not run AI models.</li>
+  <li><strong>The backend operator</strong> — you or your organization, whoever runs the
+  backend the app connects to. The operator chooses whether AI features are enabled and
+  which AI providers (cloud or local) are used.</li>
+  <li><strong>The AI provider</strong> — the upstream model service, if the operator's
+  backend uses one. Its terms govern its own data practices.</li>
+</ul>
+<h2>What the app does with AI</h2>
+<p>The app is a chat client: your prompts and conversation content are sent to the
+backend you configure, and the app renders whatever the backend returns — messages,
+summaries, and retrieval (RAG) status. Whether a large language model is involved, and
+which one, is decided by the backend operator.</p>
+<p>The backend you connect to may additionally offer features such as document retrieval,
+summarisation, or agent/task processing. Those run on the backend, under the operator's
+control. The current app interface does not expose agent-task controls; features like
+document ingestion are used through the operator's own interface or API.</p>
+<p><strong>Placeholders in the current build:</strong> some composer controls — model
+pickers, reasoning-mode buttons, and attachment chips — are interface previews. They are
+local-only and send nothing: selecting a model name does not contact that provider, and
+selected files are not uploaded.</p>
 <h2>Accuracy and human review</h2>
-<p>AI outputs may be inaccurate, incomplete, biased, or unsuitable. Review outputs before relying on them. The app does not provide legal, medical, financial, or other professional advice.</p>
-<h2>Training and retention</h2>
-<p>We do not promise that a third-party AI provider will not train on data unless that provider contractually guarantees it. Check the backend operator's and provider's terms. Demo mode uses bundled sample data and no backend.</p>`,
+<p>AI outputs may be inaccurate, incomplete, biased, or unsuitable for your purpose, and
+may appear confident when wrong. Review outputs before relying on them. The app does not
+provide legal, medical, financial, or other professional advice. You remain responsible
+for what you do with the output.</p>
+<h2>Training, retention, and providers</h2>
+<p>We do not promise that a third-party AI provider will not train on data unless that
+provider contractually guarantees it — and we cannot bind providers we do not control.
+Whether prompts are retained, logged, or used for training depends on the backend
+operator's configuration and the provider's terms. Review both. Demo mode uses bundled
+sample data and makes no backend or AI-provider calls at all.</p>
+<h2>Availability</h2>
+<p>AI features depend on the backend you connect to and its providers; they may change,
+be unavailable, or be switched off by the operator at any time. The app remains usable
+for local features (demo mode, drafts, preferences) regardless.</p>`,
   }),
 );
 
@@ -297,14 +506,37 @@ write(
     base: "../",
     draft: true,
     body: `<h2>Roles</h2>
-<p>${publisher} publishes the client and does not operate a central backend. The backend you connect to, and any AI providers it uses, are controlled by you or the backend operator — not by ${publisher} as subprocessors.</p>
-<h2>App-level third parties</h2>
+<p>${publisher} publishes the client and does not operate a central backend. The backend
+you connect to, and any AI providers, databases, or hosting it uses, are controlled by
+you or the backend operator — <strong>not</strong> by ${publisher} as its subprocessors.
+Those are the operator's subprocessors; ask the operator for their list.</p>
+<h2>Third parties involved at the app/publisher level</h2>
 <ul>
-  <li><strong>Microsoft Store / WebView2</strong> — distribution and the Windows web runtime, under Microsoft's terms and privacy statement.</li>
-  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font from this CDN; the request may disclose your IP address and user agent.</li>
-  <li><strong>primefaces.org</strong> — the app may preconnect to this host for related assets.</li>
+  <li><strong>Microsoft (Windows channel)</strong> — the Microsoft Store distributes and
+  re-signs the Windows package, and the WebView2 runtime provides the rendering runtime,
+  under Microsoft's terms and
+  <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. If the
+  app is later distributed through Apple App Store, Google Play, or Huawei AppGallery,
+  those stores act in the same distribution role under their own policies.</li>
+  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font stylesheet from
+  this CDN. The request can disclose your IP address and browser/WebView user agent.</li>
+  <li><strong>primefaces.org</strong> — the app preconnects to this host, and some
+  built-in demonstration screens load images from it. One demonstration screen contains
+  an example upload control targeting a third-party demo endpoint; whether it can send
+  anything depends on the platform's security policy (restricted on the Windows desktop
+  build). These requests can disclose your IP address and user agent.</li>
+  <li><strong>GitHub</strong> — this trust/release website is hosted on GitHub Pages, and
+  any packages we publish ourselves are distributed as GitHub Release assets. The static
+  site carries no trackers or forms.</li>
 </ul>
-<p>Contact <a href="mailto:${contact}">${contact}</a> for updates. This page is a draft pending legal review.</p>`,
+<p>The app contains no third-party analytics or advertising SDKs, and we do not sell
+personal information.</p>
+<h2>Changes to this list</h2>
+<p>This list reflects the current app build and will be updated if the app's external
+requests change. Material changes are recorded in the
+<a href="../changelog/">policy changelog</a>.</p>
+<p>Contact <a href="mailto:${contact}">${contact}</a> with questions. This page is a
+draft pending legal review.</p>`,
   }),
 );
 
@@ -315,12 +547,49 @@ write(
     subtitle: "What the app stores on your device.",
     base: "../",
     draft: true,
-    body: `<h2>Local storage</h2>
-<p>The desktop app uses local storage for the active user ID, theme/language preferences, composer drafts, backend connection and trust records, and the demo-mode flag. Composer drafts may contain personal or confidential content.</p>
-<h2>Cookies and analytics</h2>
-<p>The app does not include third-party analytics or advertising SDKs. The web/PWA build may use a service worker for offline assets. A backend you configure may set cookies or tokens under that operator's policy.</p>
+    body: `<h2>What the app stores on your device</h2>
+<p>The app uses your device's web storage (local storage, and session storage for the
+demo flag). It does not set first-party advertising or analytics cookies. Exact keys as
+of this build:</p>
+<table>
+  <thead><tr><th>Key</th><th>Storage</th><th>Purpose</th><th>Until</th></tr></thead>
+  <tbody>
+    <tr><td><code>adb-brain:preferences</code></td><td>Local</td><td>Theme, language, and
+    layout preferences</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>activeUserId</code></td><td>Local</td><td>The active user selected on
+    this device</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:composer-draft:…</code></td><td>Local</td><td>Unsent message
+    drafts per conversation. <strong>Drafts may contain personal or confidential
+    content.</strong></td><td>Message sent, draft cleared, or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:backend-connections</code></td><td>Local</td><td>Saved backend
+    endpoints you chose</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:fingerprint-trust</code></td><td>Local</td><td>Pinned backend
+    certificate fingerprints (trust on first use)</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain:runtime-api-base-url</code></td><td>Local</td><td>Manually
+    entered backend URL override</td><td>Cleared or app uninstalled</td></tr>
+    <tr><td><code>adb-brain-demo-mode</code></td><td><strong>Session</strong></td><td>Flag
+    that the Try demo session is active</td><td>Browser/app session ends</td></tr>
+  </tbody>
+</table>
+<p>Key names may change between versions; the categories above are what matters. See the
+<a href="../privacy/">privacy policy</a> for what this data is used for.</p>
+<h2>Cookies, tokens, and the backend</h2>
+<p>The app itself does not set authentication cookies. The backend you configure may set
+cookies or tokens under that operator's policy — those are the operator's, not ours. The
+app identifies you to the backend with your active user ID on requests and on its live
+connection.</p>
+<h2>Web/PWA build</h2>
+<p>The web/PWA build may register a service worker to cache app assets for offline use.
+That cache holds application files, not your conversations. Packaged desktop and mobile
+builds do not use a service worker.</p>
 <h2>Clearing data</h2>
-<p>Clear the app's data or uninstall it to remove local storage. Contact the backend operator for data stored on the backend.</p>`,
+<ul>
+  <li><strong>Desktop/mobile app:</strong> clear the app's data in your system settings,
+  or uninstall the app, to remove everything in the table.</li>
+  <li><strong>Web:</strong> use your browser's site-data controls for this site's origin.</li>
+  <li><strong>Backend data:</strong> contact the backend operator — we cannot delete data
+  we never receive.</li>
+</ul>`,
   }),
 );
 
@@ -332,9 +601,32 @@ write(
     base: "../",
     draft: true,
     body: `<h2>Open-source components</h2>
-<p>ADB Brain includes open-source components such as Angular, PrimeNG/PrimeIcons, Tauri, RxJS, Tailwind CSS, TipTap, chart.js, i18next, marked, DOMPurify, the Lato font, and Rust crates, each under its respective license.</p>
-<p>Full third-party notices and SBOM/license information are published with release artifacts. If you need a copy for a specific version, contact <a href="mailto:${contact}">${contact}</a>.</p>
-<p>This page is a draft; the release notices are authoritative for the shipped artifact.</p>`,
+<p>ADB Brain is built from open-source components, each under its own licence. The list
+below reflects the current build and is illustrative, not exhaustive:</p>
+<ul>
+  <li><strong>Application framework and UI:</strong> Angular, RxJS, Zone.js, PrimeNG,
+  PrimeIcons, PrimeUI themes, Tailwind CSS, Floating UI, chart.js, TipTap (editor)
+  and its extensions, ngx-tiptap, tiptap-markdown, i18next (with browser language
+  detection and HTTP backend), UUID.</li>
+  <li><strong>Content and safety:</strong> marked (Markdown rendering), DOMPurify (HTML
+  sanitisation).</li>
+  <li><strong>Desktop shell and native:</strong> Tauri (Rust), tauri-plugin-log, and the
+  Rust crates it uses (including serde, serde_json, log, and mdns-sd for local-network
+  discovery).</li>
+  <li><strong>Live connection:</strong> STOMP-over-WebSocket client (@stomp/rx-stomp).</li>
+  <li><strong>Font:</strong> Lato, loaded from the fonts.cdnfonts.com CDN at runtime (SIL
+  Open Font License), not bundled into the package.</li>
+  <li><strong>This website:</strong> marked (Markdown rendering for the privacy policy).</li>
+</ul>
+<p>Each component remains under the terms of its own licence; where an open-source
+licence grants rights, those licences — not this page — govern them.</p>
+<h2>Full notices for a specific version</h2>
+<p>Complete third-party notices and SBOM/licence information for a specific shipped
+version are available on request via <a href="mailto:${contact}">${contact}</a>, and will
+accompany release artifacts when release assets are published (see
+<a href="../releases/">releases</a>). Where a release includes licence notices for its
+artifact, those notices are authoritative for that version.</p>
+<p>This page is a draft pending legal review.</p>`,
   }),
 );
 
@@ -345,9 +637,29 @@ write(
     subtitle: "Accessibility approach and contact.",
     base: "../",
     draft: true,
-    body: `<h2>Accessibility</h2>
-<p>ADB Brain aims to follow WCAG 2.1 AA principles where practical: keyboard access, readable contrast, scalable text, and clear focus states. The app runs in a desktop WebView, so behavior can vary by WebView2 version and assistive technology.</p>
-<p>No formal accessibility audit or conformance certification is claimed. If you encounter a barrier, contact <a href="mailto:${contact}">${contact}</a> with the version, platform, and steps.</p>`,
+    body: `<h2>Our approach</h2>
+<p>ADB Brain aims to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level
+AA where practical, including:</p>
+<ul>
+  <li>full keyboard operability for core flows (navigation, conversations, composer,
+  settings);</li>
+  <li>readable colour contrast and visible focus states;</li>
+  <li>scalable text and responsive layouts that adapt to different window sizes and
+  screen densities; and</li>
+  <li>semantic structure and labels intended to work with screen readers.</li>
+</ul>
+<h2>Platform context and known limitations</h2>
+<p>The app runs inside a platform web view — WebView2 on Windows, the system web view on
+mobile platforms — so rendering and assistive-technology behaviour can vary by platform
+and runtime version. Some built-in demonstration screens come from third-party UI
+templates and may not meet the same standards as the core product screens. No formal
+accessibility audit or conformance certification is claimed; this statement describes
+intentions and current practice, not a certified result.</p>
+<h2>Feedback</h2>
+<p>If you encounter a barrier, contact <a href="mailto:${contact}">${contact}</a> with the
+app version, platform, the screen where it occurred, and the steps to reproduce it. We
+will acknowledge feedback on a best-effort basis and prioritise fixes that block core
+tasks. This page is a draft pending review.</p>`,
   }),
 );
 
@@ -358,9 +670,27 @@ write(
     subtitle: "DPA information for organizations.",
     base: "../",
     draft: true,
-    body: `<h2>Data Processing Addendum</h2>
-<p>A DPA is available on request for organizations that need one. Because ADB Brain is a client for a backend you or your organization operate, ${publisher} generally does not process the backend's end-user data. The backend operator is responsible for its own controller/processor role and subprocessors.</p>
-<p>Contact <a href="mailto:${contact}">${contact}</a> to discuss the applicable roles and terms. This page is a draft and does not itself create a DPA.</p>`,
+    body: `<h2>What a DPA is</h2>
+<p>A Data Processing Addendum is the contract an organisation wants when a vendor
+processes personal data on its behalf. Whether one is needed here depends on the roles:</p>
+<ul>
+  <li><strong>Backend end-user data</strong> — conversations, messages, prompts, and
+  anything stored on a backend — is controlled by the backend operator. The operator is
+  the controller (or processor for its own customers) for that data.</li>
+  <li><strong>${publisher}</strong> publishes the client app. In the normal case we do not
+  receive, store, or process your backend's end-user data at all, because the app talks
+  only to the backend you operate. Where that holds, there is little or nothing for us to
+  add as a processor.</li>
+  <li><strong>Organisation-facing data</strong> — if your organisation contacts us
+  (support, procurement, security review), we handle that correspondence as described in
+  the <a href="../privacy/">privacy policy</a>.</li>
+</ul>
+<h2>Availability</h2>
+<p>A DPA or similar addendum can be discussed on request for organisations that need one
+as part of procurement. Contact <a href="mailto:${contact}">${contact}</a> with your
+requirements and the roles you need documented. Whether a standard DPA template is
+offered commercially is a pending decision; this page is a draft, does not itself create
+a DPA, and no addendum is in effect until it is signed by both parties.</p>`,
   }),
 );
 
@@ -371,9 +701,27 @@ write(
     subtitle: "Information for security and procurement reviews.",
     base: "../",
     draft: true,
-    body: `<h2>Enterprise/security pack</h2>
-<p>On request, we can provide a security questionnaire, a data-flow/architecture summary, the subprocessor/third-party list, release checksums/SBOM, and the current privacy/security documents.</p>
-<p>Contact <a href="mailto:${contact}">${contact}</a> with the questionnaire or requirements. The pack is a draft and does not constitute a certification or warranty.</p>`,
+    body: `<h2>What we can provide on request</h2>
+<p>For security questionnaires, procurement, or vendor review, contact
+<a href="mailto:${contact}">${contact}</a> and we can supply, on a best-effort basis:</p>
+<ul>
+  <li>responses to your security questionnaire;</li>
+  <li>a plain-language architecture and data-flow summary of the client (what the app
+  stores locally, what it sends to your backend, and what third-party requests it makes);</li>
+  <li>the current <a href="../subprocessors/">subprocessor/third-party list</a> and
+  <a href="../privacy/">privacy policy</a>;</li>
+  <li>the <a href="../security/">security overview</a> and
+  <a href="../security/disclosure/">vulnerability disclosure policy</a>;</li>
+  <li>release checksums and SBOM/licence notices for a specific version when available
+  (see <a href="../licenses/">licenses</a> and <a href="../releases/">releases</a>); and</li>
+  <li>discussion of a <a href="../dpa/">data processing addendum</a> where roles require
+  one.</li>
+</ul>
+<h2>What this pack is not</h2>
+<p>It is not a certification, attestation, warranty, or service-level agreement. We hold
+no SOC 2, ISO 27001, or similar certification, and nothing in the pack changes the terms
+of any signed agreement. Enterprise availability is a pending commercial decision; this
+page is a draft.</p>`,
   }),
 );
 
@@ -384,8 +732,12 @@ write(
     subtitle: "Support, privacy, legal, and security contacts.",
     base: "../",
     body: `<h2>Contact</h2>
-<p>Email <a href="mailto:${contact}">${contact}</a> for support, privacy, legal, or security questions. Include the app version, platform, and steps to reproduce where relevant.</p>
-<p>Support is provided on a best-effort basis. For data stored on a backend, contact that backend's operator.</p>`,
+<p>Email <a href="mailto:${contact}">${contact}</a> for support, privacy, legal, or security questions. Include the app version, the platform and channel you installed from (for example, Microsoft Store on Windows), and steps to reproduce where relevant.</p>
+<p>Support is provided on a best-effort basis. For data stored on a backend, contact that backend's operator.</p>
+<p>Other public documents: <a href="../privacy/">Privacy Policy</a> ·
+<a href="../legal/">Legal &amp; trust</a> ·
+<a href="../legal/imprint/">Legal imprint</a> ·
+<a href="../security/disclosure/">Vulnerability disclosure</a></p>`,
   }),
 );
 
@@ -397,6 +749,13 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-16</strong> — Privacy Policy updated to <strong>version 1.1</strong>:
+  data map corrected against the current app build (no document upload or agent-task
+  transmission in the client, session-only demo flag, expanded third-party requests),
+  wording made platform-neutral for all distribution channels. Draft trust pages (terms,
+  security, vulnerability disclosure, AI, subprocessors, cookies, licenses, accessibility,
+  DPA, enterprise) expanded into review-ready documents; legal imprint page added as a
+  draft. Drafts remain non-binding.</li>
   <li><strong>2026-12-09</strong> — Privacy Policy effective.</li>
   <li><strong>2026-12-10</strong> — Public publisher identity set to ${publisher}; contact moved to <a href="mailto:${contact}">${contact}</a>; trust pages added as drafts.</li>
 </ul>
