@@ -262,15 +262,19 @@ write(
   "terms/index.html",
   page({
     title: "ADB Brain Terms of Service / EULA",
-    subtitle: "Draft terms for the ADB Brain desktop application.",
+    subtitle: "Draft terms for the ADB Brain application.",
     base: "../",
     draft: true,
-    body: `<h2>1. Draft status</h2>
+    body: `<h2>1. Draft status and how acceptance works</h2>
 <p>These terms are a draft and are not yet in effect. They are being reviewed before
-publication. The current privacy policy is the only live legal document. Where the app is
-distributed through a store, that store's standard licence terms may apply instead of, or
-in addition to, these terms; how acceptance works for each channel is still being
-decided and will be stated here when these terms take effect.</p>
+publication. The current privacy policy is the only live legal document.</p>
+<p><strong>Store installs:</strong> copies obtained from the Microsoft Store are licensed
+under Microsoft's Standard Application License Terms, which apply to that install. These
+terms are informational: they describe how the app is intended to be used and supplement
+— but do not replace — the licence terms that apply to your install. If the app is later
+distributed through other stores, that store's licence terms apply to its installs in the
+same way. If a direct-download channel is ever offered, the acceptance method for it will
+be stated here at that time.</p>
 <h2>2. Who these terms are between</h2>
 <p>These terms are between you and <strong>${publisher}</strong> ("we", "us"), the publisher of
 the ADB Brain client app. ADB Brain is a client for a backend that you or your
@@ -749,6 +753,11 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-17</strong> — Draft terms updated to record the acceptance model for
+  Store installs (Microsoft's Standard Application License Terms apply; these terms are
+  informational). Trust-center decisions recorded: contact address unchanged, DPA/enterprise
+  offered case-by-case on request, legal imprint remains a placeholder pending required
+  identity details. Drafts remain non-binding.</li>
   <li><strong>2026-12-16</strong> — Privacy Policy updated to <strong>version 1.1</strong>:
   data map corrected against the current app build (no document upload or agent-task
   transmission in the client, session-only demo flag, expanded third-party requests),
