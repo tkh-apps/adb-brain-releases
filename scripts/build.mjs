@@ -33,6 +33,24 @@ policyMarkdown = policyMarkdown.replace(
 
 const policyHtml = marked.parse(policyMarkdown);
 
+// Archived policy version (kept for legal traceability; plan §5 versioning).
+const archiveSourcePath = path.join(
+  root,
+  "content",
+  "privacy-archive",
+  "2026-12-09.md",
+);
+let archiveMarkdown = fs.readFileSync(archiveSourcePath, "utf8");
+archiveMarkdown = archiveMarkdown.replace(
+  /^# ADB Brain Privacy Policy\r?\n\r?\n/,
+  "",
+);
+archiveMarkdown = archiveMarkdown.replace(
+  /^\*\*Effective date:\*\*.*\r?\n\r?\n/,
+  "",
+);
+const archiveHtml = marked.parse(archiveMarkdown);
+
 const styles = `:root { color-scheme: light dark; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --panel:#ffffff; --brand:#0f172a; --accent:#047857; --accent-soft:#f0fdf4; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.65; color:var(--ink); background:var(--bg); }
@@ -149,7 +167,7 @@ write(
   <a class="card" href="legal/"><strong>Legal & trust</strong><span>Terms/EULA, security, AI, subprocessors, cookies, licensing, accessibility. <span class="status draft">Drafts</span></span></a>
 </div>
 <div class="note">
-  <strong>Privacy Policy is live (version 1.1, effective 2026-12-16).</strong> Terms/EULA, security, vulnerability disclosure, AI/model-use, subprocessors, cookies/local storage, licensing, accessibility, legal imprint, DPA, and enterprise pages are drafts pending legal review. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
+  <strong>Privacy Policy is live (version 1.1, effective 2026-12-16).</strong> Every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, DPA, and enterprise — is a draft pending legal review; see the <a href="legal/">legal index</a> for the full list and status. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
 </div>`,
   }),
 );
@@ -161,6 +179,237 @@ write(
     subtitle: "Effective date: 2026-12-16 · Version 1.1",
     base: "../",
     body: policyHtml,
+  }),
+);
+
+write(
+  "privacy/archive/index.html",
+  page({
+    title: "ADB Brain Privacy Policy Archive",
+    subtitle: "Previous versions of the privacy policy.",
+    base: "../../",
+    body: `<h2>Policy archive</h2>
+<p>Versions are retained here for traceability. The
+<a href="../">current policy</a> is the one that applies.</p>
+<ul>
+  <li><strong>Version 1.1</strong> — effective 2026-12-16 —
+  <a href="../">current policy</a></li>
+  <li><strong>Version 1.0</strong> — effective 2026-12-09, superseded 2026-12-16 —
+  <a href="2026-12-09/">archived copy</a></li>
+</ul>
+<p>Later versions will be added here when the policy changes. Draft documents have no
+effective date and do not appear in this archive.</p>`,
+  }),
+);
+
+write(
+  "privacy/archive/2026-12-09/index.html",
+  page({
+    title: "ADB Brain Privacy Policy — version 1.0",
+    subtitle: "Archived: effective 2026-12-09, superseded 2026-12-16.",
+    base: "../../../",
+    body: `<div class="note"><strong>Archived version.</strong> This is the privacy
+policy as effective 2026-12-09, superseded by
+<a href="../../">version 1.1 on 2026-12-16</a>. It is retained for reference and is not
+the current policy.</div>
+${archiveHtml}`,
+  }),
+);
+
+const supplementIntro = (platform) =>
+  `<p>This is a platform supplement to the <a href="../">ADB Brain Privacy Policy</a>,
+which governs overall. It covers only ${platform}-specific details and does not change
+what the canonical policy says. This page is a draft pending review.</p>`;
+
+write(
+  "privacy/windows/index.html",
+  page({
+    title: "ADB Brain Privacy — Windows (Microsoft Store)",
+    subtitle: "Platform supplement for the Microsoft Store channel.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Channel status</h2>
+<p>Windows via the Microsoft Store is the live distribution channel for ADB Brain.</p>
+${supplementIntro("Windows")}
+<h2>What is specific to Windows</h2>
+<ul>
+  <li><strong>Delivery and signing:</strong> the Store delivers the package and re-signs
+  it after certification. Updates arrive through the Store.</li>
+  <li><strong>WebView2 runtime:</strong> the app runs inside Microsoft's WebView2
+  runtime, which Microsoft distributes and updates with Windows. Any diagnostic or
+  telemetry data from the runtime is handled under
+  <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy
+  statement</a>, not this policy.</li>
+  <li><strong>Store account data:</strong> Microsoft Store account, install, and update
+  records are governed by Microsoft's policies.</li>
+  <li><strong>Permissions:</strong> the app requests no special Windows permissions
+  beyond normal app operation. Optional LAN discovery operates on your local network only
+  and does not use location services.</li>
+  <li><strong>Local data:</strong> identical to the canonical policy — see the
+  <a href="../../cookies/">cookies and local storage notice</a> for the exact keys.</li>
+  <li><strong>Reviewers:</strong> the built-in <strong>Try demo</strong> entry runs the
+  app entirely on-device with bundled sample data and no backend, so the core flows can
+  be exercised without any account or server.</li>
+</ul>
+<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>`,
+  }),
+);
+
+write(
+  "privacy/apple/index.html",
+  page({
+    title: "ADB Brain Privacy — Apple (iOS/iPadOS)",
+    subtitle: "Platform supplement for the Apple App Store channel.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Channel status</h2>
+<p><strong>Not launched yet.</strong> This supplement is prepared in advance; no Apple
+Store submission has been made. It will be reviewed against the actual submission before
+use.</p>
+${supplementIntro("iOS/iPadOS")}
+<h2>What will be specific to Apple platforms</h2>
+<ul>
+  <li><strong>App Privacy label:</strong> the Publisher collects no data directly through
+  the app — the client sends account, conversation, and prompt data only to the backend
+  <em>you</em> configure. Data handling by Apple (Store) and by the font CDN is described
+  in the canonical policy's third-party section.</li>
+  <li><strong>Minimum version:</strong> the iOS/iPadOS build targets iOS/iPadOS 16.0 or
+  newer.</li>
+  <li><strong>Connections:</strong> the app requests no App Transport Security
+  exceptions, so backend connections on iOS must be encrypted (HTTPS/WSS).</li>
+  <li><strong>Local network:</strong> the optional LAN discovery feature may trigger the
+  platform's local-network permission prompt when used; it finds backends on your own
+  network and does not use location services.</li>
+  <li><strong>Reviewers:</strong> the built-in <strong>Try demo</strong> entry runs
+  entirely on-device with bundled sample data and no backend.</li>
+  <li><strong>Apple's own handling:</strong> Store and platform data are governed by
+  Apple's privacy policy.</li>
+</ul>
+<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>`,
+  }),
+);
+
+write(
+  "privacy/android/index.html",
+  page({
+    title: "ADB Brain Privacy — Android (Google Play)",
+    subtitle: "Platform supplement for the Google Play channel.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Channel status</h2>
+<p><strong>Not launched yet.</strong> This supplement is prepared in advance; no Google
+Play submission has been made. It will be reviewed against the actual submission before
+use.</p>
+${supplementIntro("Android")}
+<h2>What will be specific to Android</h2>
+<ul>
+  <li><strong>Declared permissions:</strong> the app declares only the
+  <code>android.permission.INTERNET</code> permission. It does not request location,
+  contacts, camera, microphone, or storage permissions.</li>
+  <li><strong>Data safety form:</strong> the Publisher collects no data through the app —
+  the client sends data only to the backend you configure, which is not operated by the
+  Publisher. Local data (preferences, drafts, connection records) stays on the device as
+  described in the canonical policy.</li>
+  <li><strong>Local network:</strong> optional LAN discovery operates within your own
+  network to find backends; no location permission is used for it.</li>
+  <li><strong>Reviewers:</strong> the built-in <strong>Try demo</strong> entry runs
+  entirely on-device with bundled sample data and no backend.</li>
+  <li><strong>Google's own handling:</strong> Play Store and platform data are governed by
+  Google's privacy policy.</li>
+</ul>
+<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>`,
+  }),
+);
+
+write(
+  "privacy/huawei/index.html",
+  page({
+    title: "ADB Brain Privacy — Huawei (AppGallery)",
+    subtitle: "Platform supplement for the Huawei AppGallery channel.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Channel status</h2>
+<p><strong>Not launched yet.</strong> This supplement is prepared in advance; no
+AppGallery submission has been made. Platform specifics for EMUI/HarmonyOS builds will be
+confirmed against the actual build and submission before use.</p>
+${supplementIntro("Huawei/AppGallery")}
+<h2>What will be specific to Huawei channels</h2>
+<ul>
+  <li><strong>AppGallery privacy form:</strong> the same client-only posture applies — the
+  Publisher collects no data through the app; the client sends data only to the backend
+  you configure.</li>
+  <li><strong>Platform runtime:</strong> the app runs in the platform's system web view
+  under Huawei's platform terms; any platform-level data handling is governed by Huawei's
+  privacy policy.</li>
+  <li><strong>Permissions:</strong> the Android-based build declares only the Internet
+  permission (see the <a href="../android/">Android supplement</a>); HarmonyOS-specific
+  declarations will be recorded here when that build exists.</li>
+  <li><strong>Reviewers:</strong> the built-in <strong>Try demo</strong> entry runs
+  entirely on-device with bundled sample data and no backend.</li>
+</ul>
+<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>`,
+  }),
+);
+
+write(
+  "privacy/web/index.html",
+  page({
+    title: "ADB Brain Privacy — Web / PWA",
+    subtitle: "Platform supplement for the web build and this trust website.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Channel status</h2>
+<p>The web/PWA build of the app is a planned channel. This supplement also covers how the
+public trust website itself handles data.</p>
+${supplementIntro("web/PWA")}
+<h2>The app's web build</h2>
+<ul>
+  <li><strong>Who hosts it:</strong> the web build must be hosted by you or your backend
+  operator. The hosting provider and domain are the operator's subprocessors, not the
+  Publisher's.</li>
+  <li><strong>Browser storage:</strong> the same local/session storage keys apply — see
+  the <a href="../../cookies/">cookies and local storage notice</a>. A backend you
+  configure may set cookies or tokens under that operator's policy.</li>
+  <li><strong>Service worker:</strong> the web build may register a service worker that
+  caches application files for offline use. It does not cache your conversations.</li>
+  <li><strong>Transport:</strong> serve the app and backend over HTTPS.</li>
+</ul>
+<h2>This trust website</h2>
+<p>The public trust pages are a static site hosted on GitHub Pages with no trackers,
+analytics, or forms — see the canonical policy's "This trust website" section and the
+<a href="../../subprocessors/">subprocessor list</a>.</p>
+<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>`,
+  }),
+);
+
+write(
+  "release-policy/index.html",
+  page({
+    title: "ADB Brain Release & Support Policy",
+    subtitle: "Supported versions, updates, and deprecation.",
+    base: "../",
+    draft: true,
+    body: `<h2>Channels and supported versions</h2>
+<p>The Microsoft Store is the primary distribution channel. The supported version is the
+latest version published on the channel you installed from. Older versions receive no
+guaranteed fixes; updating is the way to stay supported.</p>
+<h2>Updates</h2>
+<p>Updates, including security fixes, are delivered through the Store after
+certification. There is no guaranteed update cadence; releases happen as changes are
+ready. Any direct-download channel, if ever introduced, will publish its update, signing,
+and checksum policy on the <a href="../releases/">releases page</a> at that time.</p>
+<h2>Deprecation and withdrawal</h2>
+<p>If a version or channel is deprecated or the app is withdrawn from distribution, the
+change will be recorded in the <a href="../changelog/">policy changelog</a> and reflected
+in the store listing where possible. Existing installs may continue to run but will
+receive no further updates.</p>
+<h2>Support</h2>
+<p>Support is best-effort — see <a href="../support/">support &amp; contact</a>. Release
+checksums and licence notices for a specific version are available on request via
+<a href="mailto:${contact}">${contact}</a> and are published with release assets when
+releases exist (<a href="../licenses/">licenses</a>).</p>
+<p>This page is a draft pending review; it does not create a service-level
+agreement.</p>`,
   }),
 );
 
@@ -213,6 +462,12 @@ write(
 <p>Privacy is live. Other documents are drafts pending legal review; they are not yet binding. Contact <a href="mailto:${contact}">${contact}</a> for the current version.</p>
 <ul>
   <li><a href="../privacy/">Privacy Policy</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/archive/">Privacy policy archive</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/windows/">Privacy — Windows (Microsoft Store) supplement</a> <span class="status draft">Draft</span></li>
+  <li><a href="../privacy/apple/">Privacy — Apple (iOS/iPadOS) supplement</a> <span class="status draft">Draft</span></li>
+  <li><a href="../privacy/android/">Privacy — Android (Google Play) supplement</a> <span class="status draft">Draft</span></li>
+  <li><a href="../privacy/huawei/">Privacy — Huawei (AppGallery) supplement</a> <span class="status draft">Draft</span></li>
+  <li><a href="../privacy/web/">Privacy — Web/PWA supplement</a> <span class="status draft">Draft</span></li>
   <li><a href="../terms/">Terms of Service / EULA</a> <span class="status draft">Draft</span></li>
   <li><a href="../security/">Security overview</a> <span class="status draft">Draft</span></li>
   <li><a href="../security/disclosure/">Vulnerability disclosure</a> <span class="status draft">Draft</span></li>
@@ -220,6 +475,7 @@ write(
   <li><a href="../subprocessors/">Subprocessors and third parties</a> <span class="status draft">Draft</span></li>
   <li><a href="../cookies/">Cookies and local storage</a> <span class="status draft">Draft</span></li>
   <li><a href="../licenses/">Open-source licenses and notices</a> <span class="status draft">Draft</span></li>
+  <li><a href="../release-policy/">Release &amp; support policy</a> <span class="status draft">Draft</span></li>
   <li><a href="../accessibility/">Accessibility statement</a> <span class="status draft">Draft</span></li>
   <li><a href="../legal/imprint/">Legal imprint / publisher identity</a> <span class="status draft">Draft</span></li>
   <li><a href="../dpa/">Data Processing Addendum</a> <span class="status draft">On request</span></li>
@@ -753,6 +1009,13 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-21</strong> — Privacy policy <strong>archive</strong> published
+  (version 1.0 of 2026-12-09 retained at <a href="../privacy/archive/">/privacy/archive/</a>).
+  Five <strong>platform supplements</strong> added as drafts — Windows (Microsoft Store,
+  live channel), Apple, Android, Huawei, and Web/PWA — prepared for those distribution
+  channels. <strong>Release &amp; support policy</strong> added as a draft. The privacy
+  policy now cross-links the archive (non-material link addition; version and effective
+  date unchanged). Drafts remain non-binding.</li>
   <li><strong>2026-12-17</strong> — Draft terms updated to record the acceptance model for
   Store installs (Microsoft's Standard Application License Terms apply; these terms are
   informational). Trust-center decisions recorded: contact address unchanged, DPA/enterprise

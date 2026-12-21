@@ -157,7 +157,8 @@ the backend you choose and its operator's infrastructure.
 We may update this policy when the app or its data practices change. The version and
 effective date at the top will be updated, and material changes are recorded in the
 [policy changelog](../changelog/). Continued use of the app after a change means you
-accept the updated policy. Prior versions are available on request.
+accept the updated policy. Prior versions are retained in the
+[policy archive](archive/).
 
 ## 12. Contact
 
