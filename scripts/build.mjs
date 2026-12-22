@@ -478,6 +478,8 @@ write(
   <li><a href="../release-policy/">Release &amp; support policy</a> <span class="status draft">Draft</span></li>
   <li><a href="../accessibility/">Accessibility statement</a> <span class="status draft">Draft</span></li>
   <li><a href="../legal/imprint/">Legal imprint / publisher identity</a> <span class="status draft">Draft</span></li>
+  <li><a href="../legal/copyright/">Copyright &amp; IP notice</a> <span class="status draft">Draft</span></li>
+  <li><a href="../legal/export/">Export &amp; sanctions notice</a> <span class="status draft">Draft</span></li>
   <li><a href="../dpa/">Data Processing Addendum</a> <span class="status draft">On request</span></li>
   <li><a href="../enterprise/">Enterprise/security pack</a> <span class="status draft">On request</span></li>
   <li><a href="../support/">Support and contact</a> <span class="status live">Live</span></li>
@@ -986,6 +988,73 @@ page is a draft.</p>`,
 );
 
 write(
+  "legal/copyright/index.html",
+  page({
+    title: "ADB Brain Copyright & IP Notice",
+    subtitle: "Copyright, names, and takedown contact.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Copyright</h2>
+<p>Copyright © 2026 ${publisher}. The ADB Brain application, its original code and
+artwork, and the content of this website (text, design, and layout) are protected by
+copyright. All rights reserved except where an open-source licence says otherwise.</p>
+<h2>Open-source components</h2>
+<p>The app is built from open-source components. Each component remains under the terms
+of its own licence, which prevail for that component — see
+<a href="../../licenses/">open-source licenses and notices</a>.</p>
+<h2>Names and marks</h2>
+<p><strong>ADB Brain</strong> and <strong>${publisher}</strong> are used as the product
+name and trade name of this software. No trademark registration is asserted on this
+page; any rights in these names are those provided by applicable law. Store listings may
+display the app under a shorter display name (for example, <strong>ADB</strong> on the
+Microsoft Store).</p>
+<h2>Notices and takedown</h2>
+<p>If you believe content on this site or in the app infringes your rights, email
+<a href="mailto:${contact}">${contact}</a> with: a description of the work you believe is
+infringed, where it appears (page URL or app screen), your contact details, and a
+good-faith statement that the use is not authorised. We will review notices on a
+best-effort basis and may follow up for verification. For copies distributed through an
+app store, that store's own complaint process also applies.</p>
+<h2>Documentation and corrections</h2>
+<p>Documentation and legal corrections may be submitted as pull requests to the public
+release repository.</p>
+<p>This page is a draft pending review.</p>`,
+  }),
+);
+
+write(
+  "legal/export/index.html",
+  page({
+    title: "ADB Brain Export & Sanctions Notice",
+    subtitle: "Export control and sanctions considerations.",
+    base: "../../",
+    draft: true,
+    body: `<h2>Why this notice exists</h2>
+<p>ADB Brain is software distributed internationally through app stores and, in future,
+direct downloads and the web. Export control, sanctions, and trade laws — including those
+of the Publisher's jurisdiction and of any country from which downloads are served — may
+apply to obtaining and using software across borders.</p>
+<h2>Your responsibilities</h2>
+<p>If receiving, downloading, or using this software would violate the laws that apply to
+you (for example, embargo or sanctions restrictions, or restrictions on receiving
+foreign software), do not download or use it. You are responsible for determining
+whether the laws of your jurisdiction permit you to obtain and use the app.</p>
+<h2>What this app contains</h2>
+<p>The app is a general-purpose client application. This notice does not assert any
+export classification, licence exemption, or controlled-technology status — specific
+classification decisions are pending review and will be recorded here if required.</p>
+<h2>Availability by region</h2>
+<p>Each distribution channel decides which regions it makes an app available in. If the
+app is not offered in your region through a store, that reflects the store's own
+distribution and compliance decisions.</p>
+<h2>Contact</h2>
+<p>Questions about this notice: <a href="mailto:${contact}">${contact}</a>.</p>
+<p>This page is a draft pending review; classification and jurisdiction decisions are
+recorded as open items.</p>`,
+  }),
+);
+
+write(
   "support/index.html",
   page({
     title: "ADB Brain Support & Contact",
@@ -1009,6 +1078,11 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-22</strong> — Two P2 notices added as drafts: the
+  <a href="../legal/copyright/">copyright &amp; IP notice</a> (including a takedown contact
+  and open-source licence pointer) and the
+  <a href="../legal/export/">export &amp; sanctions notice</a> (with classification
+  decisions recorded as pending). Drafts remain non-binding.</li>
   <li><strong>2026-12-21</strong> — Privacy policy <strong>archive</strong> published
   (version 1.0 of 2026-12-09 retained at <a href="../privacy/archive/">/privacy/archive/</a>).
   Five <strong>platform supplements</strong> added as drafts — Windows (Microsoft Store,
