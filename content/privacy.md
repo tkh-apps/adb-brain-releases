@@ -1,7 +1,7 @@
 # ADB Brain Privacy Policy
 
-**Effective date:** 2026-12-16
-**Version:** 1.1
+**Effective date:** 2026-12-22
+**Version:** 1.2
 **App:** ADB Brain (Microsoft Store display name: **ADB**)
 **Publisher:** Autonomous Development Brain
 
@@ -70,14 +70,22 @@ sell personal information.
 - **Your device:** local preferences, active user ID, composer drafts, backend/trust
   records, demo flag, and diagnostic logs are stored locally by the app. You can clear
   them by clearing the app's data or uninstalling the app.
-- **Third-party content delivery:** the app loads the Lato font from
-  `fonts.cdnfonts.com`, preconnects to `primefaces.org`, and some built-in demonstration
-  screens load images from `primefaces.org`. One demonstration screen also contains an
-  example upload control that targets a third-party demo endpoint; whether it can send
-  anything depends on the platform's security policy (it is restricted on the Windows
-  desktop build). These requests can disclose your IP address and browser/WebView user
-  agent to those services. They are the only third-party network requests the client
-  makes by itself.
+- **Third-party content delivery:** in versions distributed to date, the app loads the
+  Lato font from `fonts.cdnfonts.com`, preconnects to `primefaces.org`, and some
+  built-in demonstration screens load images from `primefaces.org`. One demonstration
+  screen also contains an example upload control that targets a third-party demo
+  endpoint; whether it can send anything depends on the platform's security policy (it is
+  restricted on the Windows desktop build). These requests can disclose your IP address
+  and browser/WebView user agent to those services.
+- **How this disclosure stays accurate:** the
+  [subprocessors page](../subprocessors/) is the authoritative, current list of the
+  third-party services the app contacts by itself, and the
+  [policy changelog](../changelog/) records every change to it. Adding a new third-party
+  dependency — a CDN, font, API, search, analytics, or similar service — requires review
+  and approval before it ships, so this policy and the subprocessors page are updated in
+  the same release. If a future version needs an additional third-party service for full
+  functionality, it will be disclosed here before that version is relied upon — never
+  added silently.
 - **Stores and platform vendors:** the Microsoft Store, the WebView2 runtime, and — on
   other platforms — Apple, Google, Huawei, and the relevant web runtime may collect
   diagnostic or telemetry data under their own privacy statements. Microsoft's handling

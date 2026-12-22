@@ -33,23 +33,36 @@ policyMarkdown = policyMarkdown.replace(
 
 const policyHtml = marked.parse(policyMarkdown);
 
-// Archived policy version (kept for legal traceability; plan §5 versioning).
-const archiveSourcePath = path.join(
-  root,
-  "content",
-  "privacy-archive",
+// Archived policy versions (kept for legal traceability; plan §5 versioning).
+// The archived header (effective date/version/app/publisher) is intentionally kept in
+// the body — an archived policy should show its own metadata. Only the H1 is dropped,
+// because page() already renders the title. Relative links are rewritten from the
+// live page's location (privacy/) to the archive page's location, so archived copies
+// keep pointing at the same live documents.
+function renderArchivedPolicy(file, outputDir) {
+  let html = marked.parse(
+    fs
+      .readFileSync(path.join(root, "content", "privacy-archive", file), "utf8")
+      .replace(/^# ADB Brain Privacy Policy\r?\n\r?\n/, ""),
+  );
+  html = html.replace(/href="([^"]+)"/g, (match, href) => {
+    if (/^(https?:|mailto:|#|\/\/)/.test(href)) return match;
+    const target = path.posix.normalize(path.posix.join("privacy", href));
+    let rel = path.posix.relative(outputDir, target);
+    if (href.endsWith("/") && !rel.endsWith("/")) rel += "/";
+    if (rel === "") rel = "./";
+    return `href="${rel}"`;
+  });
+  return html;
+}
+const archiveHtml202609 = renderArchivedPolicy(
   "2026-12-09.md",
+  "privacy/archive/2026-12-09",
 );
-let archiveMarkdown = fs.readFileSync(archiveSourcePath, "utf8");
-archiveMarkdown = archiveMarkdown.replace(
-  /^# ADB Brain Privacy Policy\r?\n\r?\n/,
-  "",
+const archiveHtml202616 = renderArchivedPolicy(
+  "2026-12-16.md",
+  "privacy/archive/2026-12-16",
 );
-archiveMarkdown = archiveMarkdown.replace(
-  /^\*\*Effective date:\*\*.*\r?\n\r?\n/,
-  "",
-);
-const archiveHtml = marked.parse(archiveMarkdown);
 
 const styles = `:root { color-scheme: light dark; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --panel:#ffffff; --brand:#0f172a; --accent:#047857; --accent-soft:#f0fdf4; }
 * { box-sizing: border-box; }
@@ -167,7 +180,7 @@ write(
   <a class="card" href="legal/"><strong>Legal & trust</strong><span>Terms/EULA, security, AI, subprocessors, cookies, licensing, accessibility. <span class="status draft">Drafts</span></span></a>
 </div>
 <div class="note">
-  <strong>Privacy Policy is live (version 1.1, effective 2026-12-16).</strong> Every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, DPA, and enterprise — is a draft pending legal review; see the <a href="legal/">legal index</a> for the full list and status. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
+  <strong>Privacy Policy is live (version 1.2, effective 2026-12-22).</strong> Every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, DPA, and enterprise — is a draft pending legal review; see the <a href="legal/">legal index</a> for the full list and status. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
 </div>`,
   }),
 );
@@ -176,7 +189,7 @@ write(
   "privacy/index.html",
   page({
     title: "ADB Brain Privacy Policy",
-    subtitle: "Effective date: 2026-12-16 · Version 1.1",
+    subtitle: "Effective date: 2026-12-22 · Version 1.2",
     base: "../",
     body: policyHtml,
   }),
@@ -192,8 +205,10 @@ write(
 <p>Versions are retained here for traceability. The
 <a href="../">current policy</a> is the one that applies.</p>
 <ul>
-  <li><strong>Version 1.1</strong> — effective 2026-12-16 —
+  <li><strong>Version 1.2</strong> — effective 2026-12-22 —
   <a href="../">current policy</a></li>
+  <li><strong>Version 1.1</strong> — effective 2026-12-16, superseded 2026-12-22 —
+  <a href="2026-12-16/">archived copy</a></li>
   <li><strong>Version 1.0</strong> — effective 2026-12-09, superseded 2026-12-16 —
   <a href="2026-12-09/">archived copy</a></li>
 </ul>
@@ -212,7 +227,21 @@ write(
 policy as effective 2026-12-09, superseded by
 <a href="../../">version 1.1 on 2026-12-16</a>. It is retained for reference and is not
 the current policy.</div>
-${archiveHtml}`,
+${archiveHtml202609}`,
+  }),
+);
+
+write(
+  "privacy/archive/2026-12-16/index.html",
+  page({
+    title: "ADB Brain Privacy Policy — version 1.1",
+    subtitle: "Archived: effective 2026-12-16, superseded 2026-12-22.",
+    base: "../../../",
+    body: `<div class="note"><strong>Archived version.</strong> This is the privacy
+policy as effective 2026-12-16 (version 1.1), superseded by
+<a href="../../">version 1.2 on 2026-12-22</a>. It is retained for reference and is not
+the current policy.</div>
+${archiveHtml202616}`,
   }),
 );
 
@@ -793,10 +822,17 @@ Those are the operator's subprocessors; ask the operator for their list.</p>
 </ul>
 <p>The app contains no third-party analytics or advertising SDKs, and we do not sell
 personal information.</p>
-<h2>Changes to this list</h2>
-<p>This list reflects the current app build and will be updated if the app's external
-requests change. Material changes are recorded in the
-<a href="../changelog/">policy changelog</a>.</p>
+<h2>How this list stays accurate</h2>
+<p>This is the authoritative, current list of third-party services the app contacts by
+itself. It is reviewed whenever the app's external requests change, and material changes
+are recorded in the <a href="../changelog/">policy changelog</a>.</p>
+<p>Adding a new third-party dependency — a CDN, font, API, search, analytics, telemetry,
+or similar service — requires review and approval before it ships, so this page and the
+<a href="../privacy/">privacy policy</a> are updated in the same release. If a future
+version of the app needs an additional third-party service for full functionality, it
+will be disclosed here before it is used — never added silently. If what you read here
+and what the app actually does ever appear to diverge, tell us at
+<a href="mailto:${contact}">${contact}</a>; we would treat that as a defect to correct.</p>
 <p>Contact <a href="mailto:${contact}">${contact}</a> with questions. This page is a
 draft pending legal review.</p>`,
   }),
@@ -1078,6 +1114,14 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-22</strong> — Privacy Policy updated to <strong>version 1.2</strong>:
+  third-party disclosure wording made adaptive. The policy and the
+  <a href="../subprocessors/">subprocessors page</a> now state that the subprocessor list
+  is the authoritative current record, that adding any new third-party dependency (CDN,
+  font, API, search, analytics, and similar) requires review and approval before it
+  ships, and that any future service needed for full functionality will be disclosed
+  before use rather than added silently. Version 1.1 is retained in the
+  <a href="../privacy/archive/">archive</a>. No change to what data the app processes.</li>
   <li><strong>2026-12-22</strong> — Two P2 notices added as drafts: the
   <a href="../legal/copyright/">copyright &amp; IP notice</a> (including a takedown contact
   and open-source licence pointer) and the
@@ -1105,7 +1149,9 @@ write(
   <li><strong>2026-12-09</strong> — Privacy Policy effective.</li>
   <li><strong>2026-12-10</strong> — Public publisher identity set to ${publisher}; contact moved to <a href="mailto:${contact}">${contact}</a>; trust pages added as drafts.</li>
 </ul>
-<p>Draft pages are not binding until they receive an effective date. Contact <a href="mailto:${contact}">${contact}</a> for the current version.</p>`,
+<p>Draft pages are not binding until they receive an effective date. This changelog is
+also the authoritative record of every change to the disclosed third-party service list.
+Contact <a href="mailto:${contact}">${contact}</a> for the current version.</p>`,
   }),
 );
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Effective date: 2026-12-16 · Version 1.1">
+  <meta name="description" content="Effective date: 2026-12-22 · Version 1.2">
   <title>ADB Brain Privacy Policy</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -12,7 +12,7 @@
     <div class="wrap">
       <div class="badge">ADB Brain</div>
       <h1>ADB Brain Privacy Policy</h1>
-      <p>Effective date: 2026-12-16 · Version 1.1</p>
+      <p>Effective date: 2026-12-22 · Version 1.2</p>
       <nav>
         <a class="home" href="../">ADB Brain</a>
         <a href="../privacy/">Privacy</a>
@@ -25,8 +25,8 @@
   </header>
   <main>
 
-<p><strong>Effective date:</strong> 2026-12-16
-<strong>Version:</strong> 1.1
+<p><strong>Effective date:</strong> 2026-12-22
+<strong>Version:</strong> 1.2
 <strong>App:</strong> ADB Brain (Microsoft Store display name: <strong>ADB</strong>)
 <strong>Publisher:</strong> Autonomous Development Brain</p>
 <h2>1. About this policy</h2>
@@ -86,14 +86,22 @@ providers or processes documents and agent tasks). Review that operator&#39;s pr
 <li><strong>Your device:</strong> local preferences, active user ID, composer drafts, backend/trust
 records, demo flag, and diagnostic logs are stored locally by the app. You can clear
 them by clearing the app&#39;s data or uninstalling the app.</li>
-<li><strong>Third-party content delivery:</strong> the app loads the Lato font from
-<code>fonts.cdnfonts.com</code>, preconnects to <code>primefaces.org</code>, and some built-in demonstration
-screens load images from <code>primefaces.org</code>. One demonstration screen also contains an
-example upload control that targets a third-party demo endpoint; whether it can send
-anything depends on the platform&#39;s security policy (it is restricted on the Windows
-desktop build). These requests can disclose your IP address and browser/WebView user
-agent to those services. They are the only third-party network requests the client
-makes by itself.</li>
+<li><strong>Third-party content delivery:</strong> in versions distributed to date, the app loads the
+Lato font from <code>fonts.cdnfonts.com</code>, preconnects to <code>primefaces.org</code>, and some
+built-in demonstration screens load images from <code>primefaces.org</code>. One demonstration
+screen also contains an example upload control that targets a third-party demo
+endpoint; whether it can send anything depends on the platform&#39;s security policy (it is
+restricted on the Windows desktop build). These requests can disclose your IP address
+and browser/WebView user agent to those services.</li>
+<li><strong>How this disclosure stays accurate:</strong> the
+<a href="../subprocessors/">subprocessors page</a> is the authoritative, current list of the
+third-party services the app contacts by itself, and the
+<a href="../changelog/">policy changelog</a> records every change to it. Adding a new third-party
+dependency — a CDN, font, API, search, analytics, or similar service — requires review
+and approval before it ships, so this policy and the subprocessors page are updated in
+the same release. If a future version needs an additional third-party service for full
+functionality, it will be disclosed here before that version is relied upon — never
+added silently.</li>
 <li><strong>Stores and platform vendors:</strong> the Microsoft Store, the WebView2 runtime, and — on
 other platforms — Apple, Google, Huawei, and the relevant web runtime may collect
 diagnostic or telemetry data under their own privacy statements. Microsoft&#39;s handling
