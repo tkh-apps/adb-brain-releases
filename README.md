@@ -10,7 +10,7 @@ Public release, press, and legal/trust repository for the ADB Brain desktop appl
 
 This repository contains **no application source, credentials, or internal docs**. Packages are
 published as GitHub Release assets. All legal/trust pages are live with version numbers and
-effective dates (Privacy Policy v1.2; the remaining documents v1.0, effective 2026-12-24).
+effective dates (Privacy Policy v1.3; the remaining documents v1.0, effective 2026-12-24).
 Documentation and legal corrections may be submitted as pull requests.
 
 ## Develop locally

@@ -39,17 +39,16 @@ Those are the operator's subprocessors; ask the operator for their list.</p>
   <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. If the
   app is later distributed through Apple App Store, Google Play, or Huawei AppGallery,
   those stores act in the same distribution role under their own policies.</li>
-  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font stylesheet from
-  this CDN. The request can disclose your IP address and browser/WebView user agent.</li>
-  <li><strong>primefaces.org</strong> — the app preconnects to this host, and some
-  built-in demonstration screens load images from it. One demonstration screen contains
-  an example upload control targeting a third-party demo endpoint; whether it can send
-  anything depends on the platform's security policy (restricted on the Windows desktop
-  build). These requests can disclose your IP address and user agent.</li>
   <li><strong>GitHub</strong> — this trust/release website is hosted on GitHub Pages, and
   any packages we publish ourselves are distributed as GitHub Release assets. The static
   site carries no trackers or forms.</li>
 </ul>
+<p><strong>The current app build makes no third-party network requests of its own.</strong>
+Fonts and user-interface assets are bundled locally, and there is no analytics or
+advertising SDK. Earlier versions loaded the Lato font from <code>fonts.cdnfonts.com</code>
+and used <code>primefaces.org</code> for demonstration screens and an example upload
+control; those requests could disclose your IP address and browser/WebView user agent to
+those services. They are recorded here for the history of earlier versions.</p>
 <p>The app contains no third-party analytics or advertising SDKs, and we do not sell
 personal information.</p>
 <h2>How this list stays accurate</h2>

@@ -65,6 +65,10 @@ const archiveHtml202616 = renderArchivedPolicy(
   "2026-12-16.md",
   "privacy/archive/2026-12-16",
 );
+const archiveHtml202622 = renderArchivedPolicy(
+  "2026-12-22.md",
+  "privacy/archive/2026-12-22",
+);
 
 const styles = `:root { color-scheme: light dark; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --panel:#ffffff; --brand:#0f172a; --accent:#047857; --accent-soft:#f0fdf4; }
 * { box-sizing: border-box; }
@@ -188,7 +192,7 @@ write(
   <a class="card" href="legal/"><strong>Legal & trust</strong><span>Terms/EULA, security, AI, subprocessors, cookies, licensing, accessibility. <span class="status draft">Drafts</span></span></a>
 </div>
 <div class="note">
-  <strong>All trust &amp; legal documents are live.</strong> The <a href="privacy/">Privacy Policy</a> is version 1.2 (effective 2026-12-22); every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, copyright, export, DPA, and enterprise — is version 1.0, effective 2026-12-24. See the <a href="legal/">legal index</a> for the full list. Contact <a href="mailto:${contact}">${contact}</a> with questions.
+  <strong>All trust &amp; legal documents are live.</strong> The <a href="privacy/">Privacy Policy</a> is version 1.3 (effective 2026-12-24); every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, copyright, export, DPA, and enterprise — is version 1.0, effective 2026-12-24. See the <a href="legal/">legal index</a> for the full list. Contact <a href="mailto:${contact}">${contact}</a> with questions.
 </div>`,
   }),
 );
@@ -197,7 +201,7 @@ write(
   "privacy/index.html",
   page({
     title: "ADB Brain Privacy Policy",
-    subtitle: "Effective date: 2026-12-22 · Version 1.2",
+    subtitle: "Effective date: 2026-12-24 · Version 1.3",
     base: "../",
     body: policyHtml,
   }),
@@ -213,8 +217,10 @@ write(
 <p>Versions are retained here for traceability. The
 <a href="../">current policy</a> is the one that applies.</p>
 <ul>
-  <li><strong>Version 1.2</strong> — effective 2026-12-22 —
+  <li><strong>Version 1.3</strong> — effective 2026-12-24 —
   <a href="../">current policy</a></li>
+  <li><strong>Version 1.2</strong> — effective 2026-12-22, superseded 2026-12-24 —
+  <a href="2026-12-22/">archived copy</a></li>
   <li><strong>Version 1.1</strong> — effective 2026-12-16, superseded 2026-12-22 —
   <a href="2026-12-16/">archived copy</a></li>
   <li><strong>Version 1.0</strong> — effective 2026-12-09, superseded 2026-12-16 —
@@ -250,6 +256,20 @@ policy as effective 2026-12-16 (version 1.1), superseded by
 <a href="../../">version 1.2 on 2026-12-22</a>. It is retained for reference and is not
 the current policy.</div>
 ${archiveHtml202616}`,
+  }),
+);
+
+write(
+  "privacy/archive/2026-12-22/index.html",
+  page({
+    title: "ADB Brain Privacy Policy — version 1.2",
+    subtitle: "Archived: effective 2026-12-22, superseded 2026-12-24.",
+    base: "../../../",
+    body: `<div class="note"><strong>Archived version.</strong> This is the privacy
+policy as effective 2026-12-22 (version 1.2), superseded by
+<a href="../../">version 1.3 on 2026-12-24</a>. It is retained for reference and is not
+the current policy.</div>
+${archiveHtml202622}`,
   }),
 );
 
@@ -817,17 +837,16 @@ Those are the operator's subprocessors; ask the operator for their list.</p>
   <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. If the
   app is later distributed through Apple App Store, Google Play, or Huawei AppGallery,
   those stores act in the same distribution role under their own policies.</li>
-  <li><strong>fonts.cdnfonts.com</strong> — the app loads the Lato font stylesheet from
-  this CDN. The request can disclose your IP address and browser/WebView user agent.</li>
-  <li><strong>primefaces.org</strong> — the app preconnects to this host, and some
-  built-in demonstration screens load images from it. One demonstration screen contains
-  an example upload control targeting a third-party demo endpoint; whether it can send
-  anything depends on the platform's security policy (restricted on the Windows desktop
-  build). These requests can disclose your IP address and user agent.</li>
   <li><strong>GitHub</strong> — this trust/release website is hosted on GitHub Pages, and
   any packages we publish ourselves are distributed as GitHub Release assets. The static
   site carries no trackers or forms.</li>
 </ul>
+<p><strong>The current app build makes no third-party network requests of its own.</strong>
+Fonts and user-interface assets are bundled locally, and there is no analytics or
+advertising SDK. Earlier versions loaded the Lato font from <code>fonts.cdnfonts.com</code>
+and used <code>primefaces.org</code> for demonstration screens and an example upload
+control; those requests could disclose your IP address and browser/WebView user agent to
+those services. They are recorded here for the history of earlier versions.</p>
 <p>The app contains no third-party analytics or advertising SDKs, and we do not sell
 personal information.</p>
 <h2>How this list stays accurate</h2>
@@ -919,8 +938,9 @@ below reflects the current build and is illustrative, not exhaustive:</p>
   Rust crates it uses (including serde, serde_json, log, and mdns-sd for local-network
   discovery).</li>
   <li><strong>Live connection:</strong> STOMP-over-WebSocket client (@stomp/rx-stomp).</li>
-  <li><strong>Font:</strong> Lato, loaded from the fonts.cdnfonts.com CDN at runtime (SIL
-  Open Font License), not bundled into the package.</li>
+  <li><strong>Font:</strong> Lato (SIL Open Font License), bundled locally as a WOFF
+  asset together with its licence text (<code>OFL.txt</code>) — no font is fetched from a
+  third-party CDN at runtime.</li>
   <li><strong>This website:</strong> marked (Markdown rendering for the privacy policy).</li>
 </ul>
 <p>Each component remains under the terms of its own licence; where an open-source
@@ -1118,6 +1138,15 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-24</strong> — Privacy Policy updated to <strong>version 1.3</strong>
+  (fact-swap): with the CDN-free, demo-split build confirmed in the Microsoft Store,
+  section 3 now states that current versions bundle their assets locally and make
+  <strong>no third-party content-delivery requests of their own</strong> — earlier
+  versions' font/CDN usage is retained as history. The sharing section, the
+  <a href="../subprocessors/">subprocessors page</a>, and the
+  <a href="../licenses/">licenses page</a> (Lato now bundled locally with its
+  <code>OFL.txt</code>) were updated to match. Version 1.2 is retained in the
+  <a href="../privacy/archive/">archive</a>.</li>
   <li><strong>2026-12-24</strong> — <strong>All remaining documents published as live,
   version 1.0, effective 2026-12-24</strong> (human approval; every page now carries a
   version and effective date): Terms of Service/EULA, security overview, vulnerability

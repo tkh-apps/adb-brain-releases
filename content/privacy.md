@@ -1,7 +1,7 @@
 # ADB Brain Privacy Policy
 
-**Effective date:** 2026-12-22
-**Version:** 1.2
+**Effective date:** 2026-12-24
+**Version:** 1.3
 **App:** ADB Brain (Microsoft Store display name: **ADB**)
 **Publisher:** Autonomous Development Brain
 
@@ -70,13 +70,12 @@ sell personal information.
 - **Your device:** local preferences, active user ID, composer drafts, backend/trust
   records, demo flag, and diagnostic logs are stored locally by the app. You can clear
   them by clearing the app's data or uninstalling the app.
-- **Third-party content delivery:** in versions distributed to date, the app loads the
-  Lato font from `fonts.cdnfonts.com`, preconnects to `primefaces.org`, and some
-  built-in demonstration screens load images from `primefaces.org`. One demonstration
-  screen also contains an example upload control that targets a third-party demo
-  endpoint; whether it can send anything depends on the platform's security policy (it is
-  restricted on the Windows desktop build). These requests can disclose your IP address
-  and browser/WebView user agent to those services.
+- **Third-party content delivery:** the app bundles its fonts and user-interface assets
+  locally, so current versions make **no third-party content-delivery requests of their
+  own**. Earlier versions loaded the Lato font from `fonts.cdnfonts.com` and used
+  `primefaces.org` for demonstration screens and an example upload control; those requests
+  could disclose your IP address and browser/WebView user agent to those services. They are
+  recorded here for the history of earlier versions.
 - **How this disclosure stays accurate:** the
   [subprocessors page](../subprocessors/) is the authoritative, current list of the
   third-party services the app contacts by itself, and the
@@ -112,8 +111,9 @@ We do not sell personal information. Information is shared only:
 
 - with the backend you configure (and its operators or subprocessors, under their
   policies);
-- with the third-party content-delivery services described above, as part of loading the
-  app's font, images, and related assets; and
+- with third-party content-delivery services, only if the version of the app you run
+  still uses them (current versions bundle all assets locally — see the
+  [subprocessors page](../subprocessors/)); and
 - with the stores and platform vendors described above (Microsoft, and Apple, Google,
   Huawei, or web hosting where applicable), under their policies.
 
