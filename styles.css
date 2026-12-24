@@ -28,6 +28,7 @@ code { word-break:break-word; }
 .card:hover { border-color:var(--accent); }
 .note { padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--accent-soft); }
 .draft { padding: .9rem 1.1rem; border:1px solid #f59e0b; border-radius:12px; background:#fffbeb; color:#78350f; margin-bottom:1.25rem; }
+.status-line { font-size:.9rem; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.8rem; margin:0 0 .5rem; }
 .status { display:inline-block; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:999px; background:#e2e8f0; color:#475569; margin-left:.35rem; }
 .status.live { background:#d1fae5; color:#065f46; }
 .status.draft { background:#fef3c7; color:#92400e; }

@@ -10,6 +10,8 @@ const root = path.resolve(
 
 const contact = "tkhadb@gmail.com";
 const publisher = "Autonomous Development Brain";
+// Effective date for the 2026-12-24 batch go-live (human decision).
+const effDate = "2026-12-24";
 
 const sourcePath = path.join(root, "content", "privacy.md");
 let policyMarkdown = fs.readFileSync(sourcePath, "utf8");
@@ -94,6 +96,7 @@ code { word-break:break-word; }
 .card:hover { border-color:var(--accent); }
 .note { padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--accent-soft); }
 .draft { padding: .9rem 1.1rem; border:1px solid #f59e0b; border-radius:12px; background:#fffbeb; color:#78350f; margin-bottom:1.25rem; }
+.status-line { font-size:.9rem; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.8rem; margin:0 0 .5rem; }
 .status { display:inline-block; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:999px; background:#e2e8f0; color:#475569; margin-left:.35rem; }
 .status.live { background:#d1fae5; color:#065f46; }
 .status.draft { background:#fef3c7; color:#92400e; }
@@ -115,11 +118,15 @@ footer a { color:inherit; }
 }
 `;
 
-function page({ title, subtitle, body, base = "", draft = false }) {
+function page({ title, subtitle, body, base = "", draft = false, version, effective }) {
   const home = base || "./";
   const draftBanner = draft
     ? `<div class="draft"><strong>Draft — pending legal review.</strong> This page is not yet a binding policy or agreement. Contact <a href="mailto:${contact}">${contact}</a> for the current version.</div>`
     : "";
+  const statusLine =
+    version && effective
+      ? `<p class="status-line"><strong>Version ${version}</strong> · Effective ${effective}</p>`
+      : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -147,6 +154,7 @@ function page({ title, subtitle, body, base = "", draft = false }) {
   </header>
   <main>
 ${draftBanner}
+${statusLine}
 ${body}
   </main>
   <footer>
@@ -180,7 +188,7 @@ write(
   <a class="card" href="legal/"><strong>Legal & trust</strong><span>Terms/EULA, security, AI, subprocessors, cookies, licensing, accessibility. <span class="status draft">Drafts</span></span></a>
 </div>
 <div class="note">
-  <strong>Privacy Policy is live (version 1.2, effective 2026-12-22).</strong> Every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, DPA, and enterprise — is a draft pending legal review; see the <a href="legal/">legal index</a> for the full list and status. Contact <a href="mailto:${contact}">${contact}</a> for a current copy or questions.
+  <strong>All trust &amp; legal documents are live.</strong> The <a href="privacy/">Privacy Policy</a> is version 1.2 (effective 2026-12-22); every other document — terms, security, vulnerability disclosure, AI, subprocessors, cookies, licensing, platform supplements, release &amp; support policy, accessibility, legal imprint, copyright, export, DPA, and enterprise — is version 1.0, effective 2026-12-24. See the <a href="legal/">legal index</a> for the full list. Contact <a href="mailto:${contact}">${contact}</a> with questions.
 </div>`,
   }),
 );
@@ -248,7 +256,7 @@ ${archiveHtml202616}`,
 const supplementIntro = (platform) =>
   `<p>This is a platform supplement to the <a href="../">ADB Brain Privacy Policy</a>,
 which governs overall. It covers only ${platform}-specific details and does not change
-what the canonical policy says. This page is a draft pending review.</p>`;
+what the canonical policy says.</p>`;
 
 write(
   "privacy/windows/index.html",
@@ -256,7 +264,7 @@ write(
     title: "ADB Brain Privacy — Windows (Microsoft Store)",
     subtitle: "Platform supplement for the Microsoft Store channel.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channel status</h2>
 <p>Windows via the Microsoft Store is the live distribution channel for ADB Brain.</p>
 ${supplementIntro("Windows")}
@@ -290,7 +298,7 @@ write(
     title: "ADB Brain Privacy — Apple (iOS/iPadOS)",
     subtitle: "Platform supplement for the Apple App Store channel.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channel status</h2>
 <p><strong>Not launched yet.</strong> This supplement is prepared in advance; no Apple
 Store submission has been made. It will be reviewed against the actual submission before
@@ -324,7 +332,7 @@ write(
     title: "ADB Brain Privacy — Android (Google Play)",
     subtitle: "Platform supplement for the Google Play channel.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channel status</h2>
 <p><strong>Not launched yet.</strong> This supplement is prepared in advance; no Google
 Play submission has been made. It will be reviewed against the actual submission before
@@ -356,7 +364,7 @@ write(
     title: "ADB Brain Privacy — Huawei (AppGallery)",
     subtitle: "Platform supplement for the Huawei AppGallery channel.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channel status</h2>
 <p><strong>Not launched yet.</strong> This supplement is prepared in advance; no
 AppGallery submission has been made. Platform specifics for EMUI/HarmonyOS builds will be
@@ -386,7 +394,7 @@ write(
     title: "ADB Brain Privacy — Web / PWA",
     subtitle: "Platform supplement for the web build and this trust website.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channel status</h2>
 <p>The web/PWA build of the app is a planned channel. This supplement also covers how the
 public trust website itself handles data.</p>
@@ -417,7 +425,7 @@ write(
     title: "ADB Brain Release & Support Policy",
     subtitle: "Supported versions, updates, and deprecation.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Channels and supported versions</h2>
 <p>The Microsoft Store is the primary distribution channel. The supported version is the
 latest version published on the channel you installed from. Older versions receive no
@@ -437,8 +445,7 @@ receive no further updates.</p>
 checksums and licence notices for a specific version are available on request via
 <a href="mailto:${contact}">${contact}</a> and are published with release assets when
 releases exist (<a href="../licenses/">licenses</a>).</p>
-<p>This page is a draft pending review; it does not create a service-level
-agreement.</p>`,
+<p>This page does not create a service-level agreement.</p>`,
   }),
 );
 
@@ -488,29 +495,32 @@ write(
     subtitle: "Legal and trust documents for ADB Brain.",
     base: "../",
     body: `<h2>Legal & trust</h2>
-<p>Privacy is live. Other documents are drafts pending legal review; they are not yet binding. Contact <a href="mailto:${contact}">${contact}</a> for the current version.</p>
+<p>Every document on this site is live and carries a version number and effective date.
+The Privacy Policy (v1.2) is the canonical data document; the Terms are informational —
+for Microsoft Store installs, Microsoft's Standard Application License Terms are the
+licence terms. Contact <a href="mailto:${contact}">${contact}</a> with questions.</p>
 <ul>
   <li><a href="../privacy/">Privacy Policy</a> <span class="status live">Live</span></li>
   <li><a href="../privacy/archive/">Privacy policy archive</a> <span class="status live">Live</span></li>
-  <li><a href="../privacy/windows/">Privacy — Windows (Microsoft Store) supplement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../privacy/apple/">Privacy — Apple (iOS/iPadOS) supplement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../privacy/android/">Privacy — Android (Google Play) supplement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../privacy/huawei/">Privacy — Huawei (AppGallery) supplement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../privacy/web/">Privacy — Web/PWA supplement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../terms/">Terms of Service / EULA</a> <span class="status draft">Draft</span></li>
-  <li><a href="../security/">Security overview</a> <span class="status draft">Draft</span></li>
-  <li><a href="../security/disclosure/">Vulnerability disclosure</a> <span class="status draft">Draft</span></li>
-  <li><a href="../ai/">AI and model-use disclosure</a> <span class="status draft">Draft</span></li>
-  <li><a href="../subprocessors/">Subprocessors and third parties</a> <span class="status draft">Draft</span></li>
-  <li><a href="../cookies/">Cookies and local storage</a> <span class="status draft">Draft</span></li>
-  <li><a href="../licenses/">Open-source licenses and notices</a> <span class="status draft">Draft</span></li>
-  <li><a href="../release-policy/">Release &amp; support policy</a> <span class="status draft">Draft</span></li>
-  <li><a href="../accessibility/">Accessibility statement</a> <span class="status draft">Draft</span></li>
-  <li><a href="../legal/imprint/">Legal imprint / publisher identity</a> <span class="status draft">Draft</span></li>
-  <li><a href="../legal/copyright/">Copyright &amp; IP notice</a> <span class="status draft">Draft</span></li>
-  <li><a href="../legal/export/">Export &amp; sanctions notice</a> <span class="status draft">Draft</span></li>
-  <li><a href="../dpa/">Data Processing Addendum</a> <span class="status draft">On request</span></li>
-  <li><a href="../enterprise/">Enterprise/security pack</a> <span class="status draft">On request</span></li>
+  <li><a href="../privacy/windows/">Privacy — Windows (Microsoft Store) supplement</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/apple/">Privacy — Apple (iOS/iPadOS) supplement</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/android/">Privacy — Android (Google Play) supplement</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/huawei/">Privacy — Huawei (AppGallery) supplement</a> <span class="status live">Live</span></li>
+  <li><a href="../privacy/web/">Privacy — Web/PWA supplement</a> <span class="status live">Live</span></li>
+  <li><a href="../terms/">Terms of Service / EULA</a> <span class="status live">Live</span></li>
+  <li><a href="../security/">Security overview</a> <span class="status live">Live</span></li>
+  <li><a href="../security/disclosure/">Vulnerability disclosure</a> <span class="status live">Live</span></li>
+  <li><a href="../ai/">AI and model-use disclosure</a> <span class="status live">Live</span></li>
+  <li><a href="../subprocessors/">Subprocessors and third parties</a> <span class="status live">Live</span></li>
+  <li><a href="../cookies/">Cookies and local storage</a> <span class="status live">Live</span></li>
+  <li><a href="../licenses/">Open-source licenses and notices</a> <span class="status live">Live</span></li>
+  <li><a href="../release-policy/">Release &amp; support policy</a> <span class="status live">Live</span></li>
+  <li><a href="../accessibility/">Accessibility statement</a> <span class="status live">Live</span></li>
+  <li><a href="../legal/imprint/">Legal imprint / publisher identity</a> <span class="status live">Live</span></li>
+  <li><a href="../legal/copyright/">Copyright &amp; IP notice</a> <span class="status live">Live</span></li>
+  <li><a href="../legal/export/">Export &amp; sanctions notice</a> <span class="status live">Live</span></li>
+  <li><a href="../dpa/">Data Processing Addendum</a> <span class="status live">Live</span></li>
+  <li><a href="../enterprise/">Enterprise/security pack</a> <span class="status live">Live</span></li>
   <li><a href="../support/">Support and contact</a> <span class="status live">Live</span></li>
   <li><a href="../changelog/">Policy changelog</a> <span class="status live">Live</span></li>
 </ul>`,
@@ -523,7 +533,7 @@ write(
     title: "ADB Brain Legal Imprint",
     subtitle: "Publisher identity and contact details.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Publisher</h2>
 <p><strong>${publisher}</strong> ("the Publisher") publishes the ADB Brain application and
 this trust center. The Publisher is an individual publishing publicly under this trade
@@ -533,15 +543,14 @@ name.</p>
 security enquiries. See also <a href="../../support/">support &amp; contact</a>.</p>
 <h2>Legal identity details</h2>
 <p>The Publisher's legal name, postal/registered address, and any registration or tax
-details are provided where required by law (for example, in response to a lawful request
-or where a distribution channel requires them). Those details are deliberately not
-published on this draft page and will be completed here before this page is finalised —
-this is a recorded open item, not an oversight.</p>
+details are provided where required by law — for example, in response to a lawful request
+or where a distribution channel requires them. They are not published on this page by
+choice; email <a href="mailto:${contact}">${contact}</a> to request identifying details
+where you have a legal basis to ask.</p>
 <h2>Scope of this page</h2>
 <p>This imprint applies to the app and the documents on this site on every platform where
 the app is distributed. Platform stores (Microsoft, Apple, Google, Huawei) are separate
-entities with their own legal notices. This page is a draft pending completion and legal
-review; it is not yet a formal legal notice.</p>`,
+entities with their own legal notices.</p>`,
   }),
 );
 
@@ -549,19 +558,19 @@ write(
   "terms/index.html",
   page({
     title: "ADB Brain Terms of Service / EULA",
-    subtitle: "Draft terms for the ADB Brain application.",
+    subtitle: "Terms of Service / EULA for the ADB Brain application.",
     base: "../",
-    draft: true,
-    body: `<h2>1. Draft status and how acceptance works</h2>
-<p>These terms are a draft and are not yet in effect. They are being reviewed before
-publication. The current privacy policy is the only live legal document.</p>
+    version: "1.0", effective: effDate,
+    body: `<h2>1. Status and how acceptance works</h2>
+<p>These terms are informational and effective from the date shown above. They describe
+how the app is intended to be used; they are not a click-through contract you have to
+accept.</p>
 <p><strong>Store installs:</strong> copies obtained from the Microsoft Store are licensed
 under Microsoft's Standard Application License Terms, which apply to that install. These
-terms are informational: they describe how the app is intended to be used and supplement
-— but do not replace — the licence terms that apply to your install. If the app is later
-distributed through other stores, that store's licence terms apply to its installs in the
-same way. If a direct-download channel is ever offered, the acceptance method for it will
-be stated here at that time.</p>
+terms supplement — but do not replace — the licence terms that apply to your install. If
+the app is later distributed through other stores, that store's licence terms apply to
+its installs in the same way. If a direct-download channel is ever offered, the acceptance
+method for it will be stated here at that time.</p>
 <h2>2. Who these terms are between</h2>
 <p>These terms are between you and <strong>${publisher}</strong> ("we", "us"), the publisher of
 the ADB Brain client app. ADB Brain is a client for a backend that you or your
@@ -627,7 +636,7 @@ or the minimum amount required by law, whichever is greater. Nothing in these te
 limits liability that cannot be limited by law, including liability for fraud, wilful
 misconduct, or death or personal injury caused by negligence.</p>
 <h2>13. Responsibility for claims</h2>
-<p><em>(Counsel review requested on this section.)</em> To the extent permitted by law, you
+<p>To the extent permitted by law, you
 agree to be responsible for claims, losses, and expenses arising from your unlawful use
 of the app, your breach of these terms, or your infringement of another party's rights
 through content you process. This does not apply to the extent a responsibility cannot be
@@ -640,8 +649,7 @@ survive (including 8, 11, 12, 13, and 15) survive termination.</p>
 <h2>15. Governing law and disputes</h2>
 <p>These terms are intended to be governed by the laws of Malaysia, subject to mandatory
 consumer protections in the jurisdiction where you live. The courts of that jurisdiction
-may have non-waivable rights over disputes. Final wording on governing law, venue, and
-dispute resolution is pending legal review.</p>
+may have non-waivable rights over disputes.</p>
 <h2>16. Changes to these terms</h2>
 <p>We may update these terms when the app or its distribution changes. When they take
 effect, the effective date will be shown here and the change will be recorded in the
@@ -661,7 +669,7 @@ write(
     title: "ADB Brain Security Overview",
     subtitle: "Security posture and reporting for ADB Brain.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Roles</h2>
 <p>ADB Brain is a client for a backend that you or your organization operate. The security
 of the backend, its data, its users, and its AI providers is controlled by that operator.
@@ -710,7 +718,7 @@ write(
     title: "ADB Brain Vulnerability Disclosure",
     subtitle: "How to report a security issue.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Reporting a vulnerability</h2>
 <p>Email <a href="mailto:${contact}">${contact}</a> with a description of the issue,
 reproduction steps, the affected app version and platform, the impact you observed, and
@@ -731,8 +739,8 @@ days, triage the issue, and coordinate a fix and disclosure timing with you. Ple
 not publicly disclose an unresolved issue without coordination.</p>
 <h2>Safe harbour</h2>
 <p>We intend to treat good-faith research that follows this policy as authorised and not
-pursue legal action for it. Final safe-harbour wording is pending legal review; until
-this page is finalised, contact us first if you are unsure whether a test is in scope.</p>
+pursue legal action for it. If you are unsure whether a test falls in scope, contact us
+first and we will confirm before you proceed.</p>
 <h2>Supported versions</h2>
 <p>Please report issues against the latest published version of the app where possible.
 Fixes are delivered through the distribution channel you installed from (for example, the
@@ -746,7 +754,7 @@ write(
     title: "ADB Brain AI and Model Use",
     subtitle: "How AI features and model providers relate to the app.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Roles</h2>
 <p>Three roles matter for AI features:</p>
 <ul>
@@ -795,7 +803,7 @@ write(
     title: "ADB Brain Subprocessors and Third Parties",
     subtitle: "Third-party services relevant to the app.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Roles</h2>
 <p>${publisher} publishes the client and does not operate a central backend. The backend
 you connect to, and any AI providers, databases, or hosting it uses, are controlled by
@@ -833,8 +841,7 @@ version of the app needs an additional third-party service for full functionalit
 will be disclosed here before it is used — never added silently. If what you read here
 and what the app actually does ever appear to diverge, tell us at
 <a href="mailto:${contact}">${contact}</a>; we would treat that as a defect to correct.</p>
-<p>Contact <a href="mailto:${contact}">${contact}</a> with questions. This page is a
-draft pending legal review.</p>`,
+<p>Contact <a href="mailto:${contact}">${contact}</a> with questions.</p>`,
   }),
 );
 
@@ -844,7 +851,7 @@ write(
     title: "ADB Brain Cookies and Local Storage",
     subtitle: "What the app stores on your device.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>What the app stores on your device</h2>
 <p>The app uses your device's web storage (local storage, and session storage for the
 demo flag). It does not set first-party advertising or analytics cookies. Exact keys as
@@ -897,7 +904,7 @@ write(
     title: "ADB Brain Open-Source Licenses and Notices",
     subtitle: "Third-party components and license information.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Open-source components</h2>
 <p>ADB Brain is built from open-source components, each under its own licence. The list
 below reflects the current build and is illustrative, not exhaustive:</p>
@@ -923,8 +930,7 @@ licence grants rights, those licences — not this page — govern them.</p>
 version are available on request via <a href="mailto:${contact}">${contact}</a>, and will
 accompany release artifacts when release assets are published (see
 <a href="../releases/">releases</a>). Where a release includes licence notices for its
-artifact, those notices are authoritative for that version.</p>
-<p>This page is a draft pending legal review.</p>`,
+artifact, those notices are authoritative for that version.</p>`,
   }),
 );
 
@@ -934,7 +940,7 @@ write(
     title: "ADB Brain Accessibility",
     subtitle: "Accessibility approach and contact.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Our approach</h2>
 <p>ADB Brain aims to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level
 AA where practical, including:</p>
@@ -957,7 +963,7 @@ intentions and current practice, not a certified result.</p>
 <p>If you encounter a barrier, contact <a href="mailto:${contact}">${contact}</a> with the
 app version, platform, the screen where it occurred, and the steps to reproduce it. We
 will acknowledge feedback on a best-effort basis and prioritise fixes that block core
-tasks. This page is a draft pending review.</p>`,
+tasks.</p>`,
   }),
 );
 
@@ -967,7 +973,7 @@ write(
     title: "ADB Brain Data Processing Addendum",
     subtitle: "DPA information for organizations.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>What a DPA is</h2>
 <p>A Data Processing Addendum is the contract an organisation wants when a vendor
 processes personal data on its behalf. Whether one is needed here depends on the roles:</p>
@@ -986,9 +992,9 @@ processes personal data on its behalf. Whether one is needed here depends on the
 <h2>Availability</h2>
 <p>A DPA or similar addendum can be discussed on request for organisations that need one
 as part of procurement. Contact <a href="mailto:${contact}">${contact}</a> with your
-requirements and the roles you need documented. Whether a standard DPA template is
-offered commercially is a pending decision; this page is a draft, does not itself create
-a DPA, and no addendum is in effect until it is signed by both parties.</p>`,
+requirements and the roles you need documented. A standard DPA template is not
+published; this page does not itself create a DPA, and no addendum is in effect until it
+is signed by both parties.</p>`,
   }),
 );
 
@@ -998,7 +1004,7 @@ write(
     title: "ADB Brain Enterprise & Security Pack",
     subtitle: "Information for security and procurement reviews.",
     base: "../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>What we can provide on request</h2>
 <p>For security questionnaires, procurement, or vendor review, contact
 <a href="mailto:${contact}">${contact}</a> and we can supply, on a best-effort basis:</p>
@@ -1018,8 +1024,7 @@ write(
 <h2>What this pack is not</h2>
 <p>It is not a certification, attestation, warranty, or service-level agreement. We hold
 no SOC 2, ISO 27001, or similar certification, and nothing in the pack changes the terms
-of any signed agreement. Enterprise availability is a pending commercial decision; this
-page is a draft.</p>`,
+of any signed agreement. The pack is provided on request, case by case.</p>`,
   }),
 );
 
@@ -1029,7 +1034,7 @@ write(
     title: "ADB Brain Copyright & IP Notice",
     subtitle: "Copyright, names, and takedown contact.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Copyright</h2>
 <p>Copyright © 2026 ${publisher}. The ADB Brain application, its original code and
 artwork, and the content of this website (text, design, and layout) are protected by
@@ -1053,8 +1058,7 @@ best-effort basis and may follow up for verification. For copies distributed thr
 app store, that store's own complaint process also applies.</p>
 <h2>Documentation and corrections</h2>
 <p>Documentation and legal corrections may be submitted as pull requests to the public
-release repository.</p>
-<p>This page is a draft pending review.</p>`,
+release repository.</p>`,
   }),
 );
 
@@ -1064,7 +1068,7 @@ write(
     title: "ADB Brain Export & Sanctions Notice",
     subtitle: "Export control and sanctions considerations.",
     base: "../../",
-    draft: true,
+    version: "1.0", effective: effDate,
     body: `<h2>Why this notice exists</h2>
 <p>ADB Brain is software distributed internationally through app stores and, in future,
 direct downloads and the web. Export control, sanctions, and trade laws — including those
@@ -1085,8 +1089,8 @@ app is not offered in your region through a store, that reflects the store's own
 distribution and compliance decisions.</p>
 <h2>Contact</h2>
 <p>Questions about this notice: <a href="mailto:${contact}">${contact}</a>.</p>
-<p>This page is a draft pending review; classification and jurisdiction decisions are
-recorded as open items.</p>`,
+<p>Export classification and applicable-jurisdiction decisions for this software are
+recorded as open items and will be published here if they become required.</p>`,
   }),
 );
 
@@ -1114,6 +1118,18 @@ write(
     base: "../",
     body: `<h2>Policy changelog</h2>
 <ul>
+  <li><strong>2026-12-24</strong> — <strong>All remaining documents published as live,
+  version 1.0, effective 2026-12-24</strong> (human approval; every page now carries a
+  version and effective date): Terms of Service/EULA, security overview, vulnerability
+  disclosure, AI and model-use disclosure, subprocessors and third parties, cookies and
+  local storage, open-source licenses, release &amp; support policy, accessibility
+  statement, legal imprint, copyright &amp; IP notice, export &amp; sanctions notice, DPA
+  (available on request), enterprise pack (available on request), and the five platform
+  privacy supplements — Windows (Microsoft Store), Apple (iOS/iPadOS), Android (Google
+  Play), Huawei (AppGallery), and Web/PWA. Draft banners removed after a wording safety
+  review; editorial "pending legal review" notes removed. The Terms are informational —
+  Microsoft's Standard Application License Terms govern Microsoft Store installs. No
+  draft pages remain on this site.</li>
   <li><strong>2026-12-22</strong> — Privacy Policy updated to <strong>version 1.2</strong>:
   third-party disclosure wording made adaptive. The policy and the
   <a href="../subprocessors/">subprocessors page</a> now state that the subprocessor list
@@ -1149,8 +1165,9 @@ write(
   <li><strong>2026-12-09</strong> — Privacy Policy effective.</li>
   <li><strong>2026-12-10</strong> — Public publisher identity set to ${publisher}; contact moved to <a href="mailto:${contact}">${contact}</a>; trust pages added as drafts.</li>
 </ul>
-<p>Draft pages are not binding until they receive an effective date. This changelog is
-also the authoritative record of every change to the disclosed third-party service list.
+<p>Every document on this site carries a version number and effective date; nothing is
+published without one. This changelog is the authoritative record of every change to the
+documents and to the disclosed third-party service list.
 Contact <a href="mailto:${contact}">${contact}</a> for the current version.</p>`,
   }),
 );
