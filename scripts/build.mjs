@@ -83,7 +83,7 @@ nav { display:flex; flex-wrap:wrap; gap:.35rem .9rem; align-items:center; margin
 nav .home { font-weight:700; color:#f8fafc; margin-right:.5rem; }
 nav a { color:#d1fae5; text-decoration:none; }
 nav a:hover { text-decoration:underline; }
-main { background:var(--panel); padding:2rem 1.5rem; margin:1.5rem 1rem; border:1px solid var(--line); border-radius:14px; }
+main { background:var(--panel); padding:2rem 1.5rem; margin:1.5rem auto; width:calc(100% - 2rem); max-width:900px; border:1px solid var(--line); border-radius:14px; }
 h2 { margin-top:2rem; font-size:1.3rem; }
 h3 { margin-top:1.5rem; }
 code { background:#f1f5f9; padding:.1rem .3rem; border-radius:4px; }
